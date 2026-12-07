@@ -49,6 +49,7 @@ MAX_TEMPLATES, MAX_IMAGES, FIXED_TEMPLATES = 6, 3, 3  # the first three embeddin
 
 # ---- capture limits
 MAX_FRAMES, MIN_FRAMES = 20, 6
+EMBED_MAX = 8  # the slow step is the face embedding, so only the frames that can be used get one
 MAX_FRAME_BYTES, MAX_TOTAL_BYTES = 450_000, 3_000_000
 MIN_SPAN_S, MAX_SPAN_S = 1.5, 20.0
 CHALLENGE_TTL_S = 180
@@ -179,6 +180,60 @@ class DlibEngine:
             vector = list(map(float, self._embed.compute_face_descriptor(array, shape, 1))) if want_embedding else None
         box = (rect.left(), rect.top(), rect.right(), rect.bottom())
         return Observation(faces=1, width=w, height=h, box=box, landmarks=points, embedding=vector, quality=_quality(array, box))
+
+
+    def observe_capture(self, jpegs: list[bytes], want_embeddings: bool = True) -> list[Observation]:
+        """All the frames of one scan, much faster than calling observe() on each. Finding the face and its 68 points is cheap
+        and is done for every frame; the face embedding is the slow part (about three times the rest together), and only a few
+        frames are ever used for identity, so only the best few, plus a few spread over the whole scan, get one."""
+        import numpy as np
+        from PIL import Image
+
+        arrays = []
+        for jpeg in jpegs:
+            try:
+                image = Image.open(io.BytesIO(jpeg))
+                image.load()
+            except Exception as exc:
+                log.warning("a frame could not be decoded: %r", exc)
+                raise BadCapture("a frame is not an image") from exc
+            image = image.convert("RGB")
+            if max(image.size) > 1280:
+                image.thumbnail((1280, 1280))
+            arrays.append(np.array(image))
+        observations: list[Observation] = []
+        shapes: dict[int, object] = {}
+        with self._lock:
+            found = [self._detector(a, 0) for a in arrays]
+            for i, a in enumerate(arrays):
+                if not found[i]:
+                    found[i] = self._detector(a, 1)  # a smaller face, or one turned a little: look harder, only where nothing was found
+            for i, a in enumerate(arrays):
+                h, w = a.shape[:2]
+                if len(found[i]) != 1:
+                    observations.append(Observation(faces=len(found[i]), width=w, height=h))
+                    continue
+                rect = found[i][0]
+                shape = self._shape(a, rect)
+                shapes[i] = shape
+                box = (rect.left(), rect.top(), rect.right(), rect.bottom())
+                observations.append(Observation(faces=1, width=w, height=h, box=box, landmarks=[(shape.part(k).x, shape.part(k).y) for k in range(68)], quality=_quality(a, box)))
+            if want_embeddings:
+                for i in pick_for_embedding(observations):
+                    observations[i].embedding = list(map(float, self._embed.compute_face_descriptor(arrays[i], shapes[i], 1)))
+        return observations
+
+
+def pick_for_embedding(observations: list[Observation], limit: int = EMBED_MAX) -> list[int]:
+    """Which frames get a face embedding: the best frontal ones (what enrolment and verification use), and the first, middle and
+    last face frames, so a different person appearing part-way through the scan is still noticed."""
+    seen = [i for i, o in enumerate(observations) if o.faces == 1]
+    usable = [i for i in seen if _identity_grade(observations[i], need_embedding=False)]
+    chosen = sorted(usable, key=lambda i: -_quality_score(observations[i]))[: min(5, limit)]
+    for position in (0, len(seen) // 2, len(seen) - 1):
+        if seen and len(chosen) < limit and seen[position] not in chosen:
+            chosen.append(seen[position])
+    return chosen
 
 
 def _quality(array, box) -> dict:
@@ -340,7 +395,10 @@ def _decode(frames: list, offsets_ms: list | None) -> tuple[list[bytes], list[fl
 def _read(frames, offsets_ms, want_embeddings: bool) -> Capture:
     engine = get_engine()
     jpegs, times = _decode(frames, offsets_ms)
-    obs = [engine.observe(j, want_embedding=want_embeddings) for j in jpegs]
+    started = time.perf_counter()
+    batch = getattr(engine, "observe_capture", None)
+    obs = batch(jpegs, want_embeddings) if batch else [engine.observe(j, want_embedding=want_embeddings) for j in jpegs]
+    log.info("face scan read: %d frames, %d embeddings, %.2f s", len(jpegs), sum(1 for o in obs if o.embedding), time.perf_counter() - started)
     return Capture(obs, times, jpegs)
 
 
@@ -365,10 +423,10 @@ def _issues(o: Observation) -> list[str]:
     return out
 
 
-def _identity_grade(o: Observation) -> bool:
+def _identity_grade(o: Observation, need_embedding: bool = True) -> bool:
     return (
         o.faces == 1 and not _issues(o) and o.yaw is not None and abs(o.yaw) <= FRONTAL_YAW
-        and (o.ear is None or o.ear >= MIN_EAR) and o.embedding is not None
+        and (o.ear is None or o.ear >= MIN_EAR) and (o.embedding is not None or not need_embedding)
     )
 
 
@@ -607,6 +665,10 @@ def decide(result: Result, state: dict) -> dict:
     unsure = int(state.get("face_unsure") or 0)
     retakes = int(state.get("quality_retakes") or 0)
     v = result.verdict
+    from app.runtime import runtime
+
+    if v == "likely" and not (runtime.settings and runtime.settings.verify_questions):
+        v = "uncertain"  # no question rounds to settle it: one more scan, then a person decides
     if v in {"match", "likely"}:
         return {"next": "questions", "max_rounds": 4 if v == "match" else 2}
     if v == "poor_quality":
