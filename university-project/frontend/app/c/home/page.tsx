@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AppBar } from "@/components/CustomerChrome";
-import { FaceCapture, type Capture } from "@/components/FaceCapture";
+import { FaceCapture, type Capture, type Challenge } from "@/components/FaceCapture";
+import { answerWithPhone, biometricName, cancelPhoneStep, createPasskey, platformAuthenticator } from "@/lib/passkey";
 import { api, downloadAuthed, isSignedIn, wsUrl } from "@/lib/api";
 import { ActionButton } from "@/components/ActionButton";
 import { useToast } from "@/components/Toaster";
@@ -13,9 +14,12 @@ import { customerOutcome, errorText, withMinimum } from "@/lib/action";
 type Prompt = {
   type?: string;
   hints?: string[];
-  face?: { token: string; steps: string[]; instructions: string[] };
+  face?: Challenge;
   challenge?: string;
   retake?: boolean;
+  low_light?: boolean;
+  title?: string;
+  message?: string;
   steps?: number;
   round?: number;
   notice?: string;
@@ -66,6 +70,8 @@ export default function CustomerHome() {
   const [busy, setBusy] = useState(false);
   const toast = useToast();
 
+  const [passkey, setPasskey] = useState<{ has_passkey: boolean; biometric_type: string | null } | null>(null);
+  const [canPasskey, setCanPasskey] = useState(false);
   const active = home?.active || null;
   const prompt = active?.pending_prompt || null;
 
@@ -83,6 +89,8 @@ export default function CustomerHome() {
     }
     api("/api/customer/devices", { portal: "customer", method: "POST", body: JSON.stringify({ label: "This phone", platform: navigator.userAgent.includes("iPhone") ? "iPhone" : "Android Chrome" }) }).catch(() => undefined);
     load();
+    api<{ has_passkey: boolean; biometric_type: string | null }>("/api/customer/passkeys", { portal: "customer" }).then(setPasskey).catch(() => undefined);
+    platformAuthenticator().then(setCanPasskey);
     let socket: WebSocket | null = null;
     let closed = false;
     let retry: number | undefined;
@@ -169,6 +177,51 @@ export default function CustomerHome() {
     }
   }
 
+  /** Step 1 (device) or the passcode fallback: the phone's own check, verified by the server. */
+  async function usePhone() {
+    if (!active) return;
+    setBusy(true);
+    setError("");
+    try {
+      const state = await withMinimum(() => answerWithPhone<{ status?: string }>(active.id));
+      const told = customerOutcome(state?.status, "face");
+      toast[told.kind](told.text);
+      await load();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Your phone could not be checked");
+      toast.error(errorText(err, "Your phone could not be checked. Please try again."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function stopPhoneStep() {
+    if (!active) return;
+    setBusy(true);
+    try {
+      await cancelPhoneStep(active.id);
+      toast.info("The payment is safely on hold. A person on our fraud desk will review it.");
+      await load();
+    } catch (err) {
+      toast.error(errorText(err, "Please try again."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function setUpPasskey() {
+    setBusy(true);
+    try {
+      const done = await createPasskey();
+      toast.success("This phone is set up. We will ask for " + biometricName() + " before a flagged payment is released.");
+      setPasskey({ has_passkey: true, biometric_type: (done as { biometric_type?: string }).biometric_type || null });
+    } catch (err) {
+      toast.error(errorText(err, "This phone could not be set up. Check that a screen lock and " + biometricName() + " are turned on."));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function enableAlerts() {
     if (!("Notification" in window)) return toast.error("This phone or browser cannot show alerts.");
     const answer = await Notification.requestPermission();
@@ -228,9 +281,43 @@ export default function CustomerHome() {
             </section>
           )}
 
+          {active && (prompt?.type === "device" || prompt?.type === "passcode") && (
+            <section className="cs-panel alert" style={{ marginBottom: 24, maxWidth: 560 }}>
+              <span className="tag">{prompt.type === "device" ? "Step 1 of 2 · " : ""}Confirm it is you</span>
+              <div className="cs-ask" style={{ fontSize: 22 }}>{prompt.type === "device" ? `Use ${biometricName()}` : prompt.title || "Use your phone's passcode"}</div>
+              <p style={{ color: "var(--cs-muted)", marginBottom: 14 }}>
+                {prompt.type === "device"
+                  ? "Your phone checks it is you. Nothing about your face or fingerprint is sent to us; only your phone's confirmation."
+                  : prompt.message}
+              </p>
+              {prompt.hints && prompt.hints.length > 0 && (
+                <ul className="cs-hints">{prompt.hints.map((h) => <li key={h}>{h}</li>)}</ul>
+              )}
+              <div className="cs-answer">
+                <button className="cs-btn primary" disabled={busy} onClick={usePhone}>
+                  {busy ? "Waiting for your phone…" : prompt.type === "device" ? `Continue with ${biometricName()}` : "Unlock with my passcode"}
+                </button>
+                {prompt.type === "passcode" && (
+                  <button className="cs-btn" disabled={busy} onClick={stopPhoneStep}>Cancel</button>
+                )}
+              </div>
+            </section>
+          )}
+
+          {!active && passkey && !passkey.has_passkey && canPasskey && (
+            <section className="cs-panel" style={{ marginBottom: 24, maxWidth: 560 }}>
+              <div className="cs-ask" style={{ fontSize: 20 }}>Protect payments with {biometricName()}</div>
+              <p style={{ color: "var(--cs-muted)" }}>
+                Set up this phone once. When a payment needs checking, your phone confirms it is you first. Your phone keeps
+                your face or fingerprint; we never receive it. Your phone needs a screen lock (passcode) for this.
+              </p>
+              <button className="cs-btn primary" disabled={busy} onClick={setUpPasskey}>Set up {biometricName()}</button>
+            </section>
+          )}
+
           {active && prompt?.type === "liveness" && (
             <section className="cs-panel alert" style={{ marginBottom: 24, maxWidth: 560 }}>
-              <span className="tag">{(prompt.steps ?? 2) > 1 ? "Step 1 of 2 · " : ""}Confirm it is you</span>
+              <span className="tag">{prompt.face?.timeline?.length ? "Step 2 of 2 · " : (prompt.steps ?? 2) > 1 ? "Step 1 of 2 · " : ""}Confirm it is you</span>
               <div className="cs-ask" style={{ fontSize: 22 }}>Scan your face again</div>
               <p style={{ color: "var(--cs-muted)", marginBottom: 14 }}>
                 We compare this scan with the one you made when you registered. It must show a live person following the instructions. {prompt.retake ? "Let us try once more." : ""}
@@ -241,6 +328,7 @@ export default function CustomerHome() {
                 busy={busy}
                 hints={prompt.hints}
                 onCapture={submitFace}
+                lowLight={!!prompt.low_light}
                 label={prompt.retake ? "Scan again" : "Start face scan"}
               />
             </section>
