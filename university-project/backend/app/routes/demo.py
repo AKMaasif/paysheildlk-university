@@ -110,6 +110,24 @@ def demo_unregister(body: UnregisterIn, user: User = Depends(require_writer)):
     return {"ok": True}
 
 
+@router.post("/api/demo/customers/{customer_id}/remove", dependencies=[Depends(require_drills)])
+def demo_remove_customer(customer_id: str, user: User = Depends(require_writer)):
+    from app.demo import CustomerInUse, remove_customer
+
+    if user.role not in {"fraud_analyst", "super_admin"}:
+        raise HTTPException(status_code=403, detail="Only a fraud analyst or a super admin can remove a customer")
+    try:
+        removed = remove_customer(customer_id)
+    except PermissionError as exc:
+        raise HTTPException(status_code=403, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail="Unknown customer") from exc
+    except CustomerInUse as exc:
+        raise HTTPException(status_code=409, detail=str(exc)) from exc
+    audit(user.email, "customer_removed", customer_id, f"removed with {removed.get('cases', 0)} case(s) and {removed.get('transactions', 0)} payment(s)")
+    return {"ok": True, "removed": removed}
+
+
 @router.post("/api/demo/reset", dependencies=[Depends(require_drills)])
 def demo_reset(user: User = Depends(require_writer)):
     from app.demo import reset_demo
