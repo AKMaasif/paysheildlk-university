@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Note, PageHeader } from "@/components/ui";
 import { useShell } from "@/components/Shell";
+import { ActionButton } from "@/components/ActionButton";
 import { api } from "@/lib/api";
 
 type Customer = { id: string; full_name: string; email: string; phone: string; bank: string; district: string };
@@ -16,6 +17,7 @@ type Assist = {
   account_number: string;
   bank: string;
   registered: boolean;
+  removable?: boolean;
   username: string | null;
   answers: Record<string, string>;
   authenticator?: { secret: string; otpauth_uri: string; qr_png_base64: string; confirmed: boolean; how: string } | null;
@@ -45,11 +47,13 @@ export default function DemoPage() {
   const [caseId, setCaseId] = useState("");
   const [error, setError] = useState("");
 
+  const loadCustomers = () => api<{ customers: Customer[]; scenarios: Scenario[] }>("/api/demo/customers").then((body) => {
+    setCustomers(body.customers);
+    setScenarios(body.scenarios);
+    return body.customers;
+  });
   useEffect(() => {
-    api<{ customers: Customer[]; scenarios: Scenario[] }>("/api/demo/customers").then((body) => {
-      setCustomers(body.customers);
-      setScenarios(body.scenarios);
-    }).catch((err) => setError(err.message));
+    loadCustomers().catch((err) => setError(err.message));
   }, []);
 
   useEffect(() => {
@@ -61,35 +65,48 @@ export default function DemoPage() {
     return () => { stop = true; clearInterval(timer); };
   }, [customerId]);
 
-  async function trigger() {
+  async function trigger(): Promise<string> {
     setError("");
+    const who = customers.find((item) => item.id === customerId)?.full_name || "the customer";
     try {
       const body = await api<{ case_id: string }>("/api/demo/trigger", { method: "POST", body: JSON.stringify({ customer_id: customerId, scenario }) });
       setCaseId(body.case_id);
       setMessage(`Case ${body.case_id} started.`);
       refresh();
+      return `Demo triggered for ${who}. Case ${body.case_id} is running.`;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Trigger failed");
+      throw err;
     }
   }
 
-  async function reset() {
-    const result = await api<{ cases_removed: number; refunded_lkr: number }>("/api/demo/reset", { method: "POST" });
-    clearEvents(); // the live activity page forgets the cases that no longer exist
-    setCaseId("");
-    const refunded = result?.refunded_lkr ? ` ${result.refunded_lkr.toLocaleString()} LKR from released demo payments was put back.` : "";
-    setMessage("Demo cases removed. Seeded history is still here." + refunded);
-    refresh();
+  async function reset(): Promise<string> {
+    setError("");
+    try {
+      const result = await api<{ cases_removed: number; refunded_lkr: number }>("/api/demo/reset", { method: "POST" });
+      clearEvents(); // the live activity page forgets the cases that no longer exist
+      setCaseId("");
+      const refunded = result?.refunded_lkr ? ` ${result.refunded_lkr.toLocaleString()} LKR from released demo payments was put back.` : "";
+      setMessage("Demo cases removed. Seeded history is still here." + refunded);
+      refresh();
+      return `Demo state reset. ${result?.cases_removed ?? 0} demo case${result?.cases_removed === 1 ? "" : "s"} removed.${refunded}`;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Reset failed");
+      throw err;
+    }
   }
 
-  async function nudge(action: "realert" | "escalate") {
-    if (!caseId) return;
+  async function nudge(action: "realert" | "escalate"): Promise<string> {
+    if (!caseId) throw new Error("Trigger a case first.");
     try {
       await api("/api/demo/nudge", { method: "POST", body: JSON.stringify({ case_id: caseId, action }) });
-      setMessage(action === "realert" ? "Reminder sent." : "Escalated to the desk. The transfer stays held.");
+      const text = action === "realert" ? "Reminder sent to the customer." : "Escalated to the desk. The transfer stays held.";
+      setMessage(text);
       refresh();
+      return text;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Nudge failed");
+      throw err;
     }
   }
 
@@ -119,12 +136,12 @@ export default function DemoPage() {
             ))}
           </div>
           <div className="row-actions">
-            <button className="btn primary" onClick={trigger}>Trigger case</button>
-            <button className="btn" onClick={reset}>Reset demo state</button>
+            <ActionButton className="btn primary" onAction={trigger} busyLabel="Starting the case…" failure="The case could not be started.">Trigger case</ActionButton>
+            <ActionButton className="btn" onAction={reset} busyLabel="Resetting…" confirm="Click again to remove the demo cases" failure="The reset did not finish.">Reset demo state</ActionButton>
           </div>
           <div className="row-actions">
-            <button className="btn" disabled={!caseId} onClick={() => nudge("realert")}>Run the 3-minute re-alert now</button>
-            <button className="btn" disabled={!caseId} onClick={() => nudge("escalate")}>Run the 10-minute escalation now</button>
+            <ActionButton className="btn" disabled={!caseId} onAction={() => nudge("realert")} busyLabel="Sending the reminder…">Run the 3-minute re-alert now</ActionButton>
+            <ActionButton className="btn" disabled={!caseId} onAction={() => nudge("escalate")} busyLabel="Escalating…">Run the 10-minute escalation now</ActionButton>
           </div>
           <p className="fine">The timers still run on their own at 3 and 10 minutes. These buttons call the same handlers so a room does not have to wait.</p>
           <p className="fine">Emergency drills (models down, SMS and email failing, a fraud spike, an agent crash, a silent customer, the manual block switch) now run on the <Link href="/simulate">Simulate</Link> page, where each one drives the real agents.</p>
@@ -165,17 +182,41 @@ export default function DemoPage() {
                   </div>
                 </div>
               )}
+              {assist.removable && (
+                <ActionButton
+                  className="btn danger"
+                  busyLabel="Removing the customer…"
+                  confirm="Click again to delete this customer for good"
+                  failure="The customer could not be removed."
+                  onAction={async () => {
+                    const name = assist.full_name;
+                    await api(`/api/demo/customers/${encodeURIComponent(customerId)}/remove`, { method: "POST" });
+                    const left = await loadCustomers();
+                    setAssist(null);
+                    setCaseId("");
+                    setCustomerId(left[0]?.id || "");
+                    setMessage(`${name} was removed, with their cases, payments, messages and registration.`);
+                    refresh();
+                    return `${name} was removed from the database.`;
+                  }}
+                >
+                  Remove this customer
+                </ActionButton>
+              )}
               {assist.registered && (
-                <button
+                <ActionButton
                   className="btn"
-                  onClick={async () => {
+                  busyLabel="Resetting the customer…"
+                  confirm="Click again to remove the registration"
+                  onAction={async () => {
                     await api("/api/demo/unregister", { method: "POST", body: JSON.stringify({ customer_id: customerId }) });
                     setMessage("Back to first-time state. The customer can register again.");
                     setAssist({ ...assist, registered: false, username: null });
+                    return "Back to the first-time state. The customer can register again.";
                   }}
                 >
                   Return to first-time state
-                </button>
+                </ActionButton>
               )}
             </div>
           ) : <p className="quiet">{assistProblem ? `Could not load this customer's details: ${assistProblem}. If it says Internal Server Error, look at the backend log (docker compose logs backend).` : "Loading the customer's details, or demo assist is off (DEMO_ASSIST=true turns it on)."}</p>}
