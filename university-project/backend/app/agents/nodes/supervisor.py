@@ -83,9 +83,10 @@ def escalate(state: CaseState) -> dict:
         case_id,
         "Payment still on hold",
         (
-            "We could not confirm your identity from the face check. The payment is still held and a person on the fraud desk will review it."
+            "We could not confirm your identity from the face check. The payment is still held and a person on the fraud desk will review it. "
             if state.get("escalation_reason") == "face"
-            else "We did not get an answer in time. The payment is still held and a person on the fraud desk has the case."
-        ),
+            else "We did not get an answer in time. The payment is still held and a person on the fraud desk has the case. "
+        )
+        + tools.care_line(),
     )
     return {"final_status": "escalated", "timed_out": True, "customer_decision": "timeout", **_send(case_id, "escalate", "report", {"final_status": "escalated"})}
