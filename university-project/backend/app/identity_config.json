@@ -1,0 +1,42 @@
+{
+  "_about": "Every threshold, time limit, pattern and limit of the identity check before a payment is released. Edit here only. Thresholds are starting points chosen for a demo, not measured on real customers.",
+
+  "patterns": {
+    "P1": ["front", "left", "right"],
+    "P2": ["left", "right", "front"],
+    "P3": ["front", "right", "left"],
+    "P4": ["left", "right", "left", "front"]
+  },
+  "blink_step": false,
+
+  "lead_ms": 1500,
+  "step_ms": 3200,
+  "max_step_ms": 4000,
+  "max_total_ms": 15000,
+  "frames_per_second": 2.2,
+
+  "turn_yaw": 0.14,
+  "front_yaw": 0.08,
+  "early_margin_ms": 350,
+
+  "flat_max_residual": 0.12,
+  "flat_min_width_change": 0.12,
+  "screen_border_min_frames": 0.6,
+  "screen_border_max_drift": 0.06,
+  "moire_threshold": 0.18,
+  "glare_max_fraction": 0.06,
+  "print_min_texture_change": 0.004,
+
+  "match_threshold": 0.80,
+  "liveness_threshold": 0.60,
+
+  "low_light_brightness": 60,
+  "max_attempts": 3,
+  "spoof_retries": 1,
+
+  "fallback_limit_lkr": 50000,
+  "fallback_max_failures": 3,
+
+  "thumbnail_px": 160,
+  "thumbnail_days": 7
+}
