@@ -1,0 +1,5894 @@
+{
+ "seed": 7,
+ "per_archetype": 7,
+ "note": "synthetic; labels come from how each case was built",
+ "cases": [
+  {
+   "id": "P001",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 72000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 3.9858964156792895,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": 9.868307293580958,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      5850,
+      46.99608571098476
+     ],
+     [
+      "Keells",
+      17000,
+      49.579114511810516
+     ],
+     [
+      "Keells",
+      3500,
+      12.065073398661823
+     ],
+     [
+      "Keells",
+      8250,
+      49.12551007649446
+     ],
+     [
+      "Lanka Gas",
+      10950,
+      7.242173494665616
+     ],
+     [
+      "Hospital Pharmacy",
+      3900,
+      55.71692962453821
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P002",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 46000,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 55.90224698175652,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      3800,
+      28.78908665639002
+     ],
+     [
+      "Water Board",
+      13100,
+      10.382674554071814
+     ],
+     [
+      "Keells",
+      6000,
+      27.007257448310227
+     ],
+     [
+      "Hospital Pharmacy",
+      13150,
+      18.753354413205983
+     ],
+     [
+      "Keells",
+      10450,
+      6.081152105229216
+     ],
+     [
+      "Keells",
+      11100,
+      41.36067700505894
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P003",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 80500,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 1.2303629643456395,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": 0.9195820274783374,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      2200,
+      45.2725646334913
+     ],
+     [
+      "Dialog Axiata",
+      16550,
+      50.035820923736004
+     ],
+     [
+      "Keells",
+      14050,
+      15.182980478970396
+     ],
+     [
+      "Water Board",
+      2950,
+      6.730662276897308
+     ],
+     [
+      "Keells",
+      11650,
+      8.479909319053236
+     ],
+     [
+      "CEB Electricity",
+      16200,
+      41.52145397109962
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P004",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 28250,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 25.74314074556582,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      31658,
+      14.0294618888853
+     ],
+     [
+      "Water Board",
+      32275,
+      12.796822510961224
+     ],
+     [
+      "Water Board",
+      32349,
+      40.671693510050595
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P005",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 179000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 3.1146816280636793,
+    "imei_h": null,
+    "loc_h": 0.17406789117882826,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      18400,
+      56.738461408603285
+     ],
+     [
+      "Lanka Gas",
+      5250,
+      9.431729336985807
+     ],
+     [
+      "Hospital Pharmacy",
+      9100,
+      38.820273998355425
+     ],
+     [
+      "Dialog Axiata",
+      13400,
+      20.7414576165872
+     ],
+     [
+      "CEB Electricity",
+      18350,
+      35.25595074148568
+     ],
+     [
+      "Dialog Axiata",
+      10250,
+      23.90145689618611
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P006",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 79000,
+    "payee": "S. Kumar Traders",
+    "new_payee": false,
+    "swap_h": 2.6312309711339505,
+    "imei_h": 2.1312309711339505,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "S. Kumar Traders",
+      78572,
+      35
+     ],
+     [
+      "S. Kumar Traders",
+      75675,
+      27
+     ],
+     [
+      "S. Kumar Traders",
+      72308,
+      19
+     ],
+     [
+      "S. Kumar Traders",
+      79104,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P007",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 30500,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 45.460391626671566,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      12900,
+      57.68889589351438
+     ],
+     [
+      "Water Board",
+      16650,
+      18.950887523993728
+     ],
+     [
+      "Hospital Pharmacy",
+      19350,
+      52.86630982326617
+     ],
+     [
+      "Hospital Pharmacy",
+      18050,
+      45.31713265999036
+     ],
+     [
+      "Hospital Pharmacy",
+      2150,
+      13.215061619903434
+     ],
+     [
+      "Lanka Gas",
+      13050,
+      27.97278309760458
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P008",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 521000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 5.7282670940525415,
+    "imei_h": 5.7282670940525415,
+    "loc_h": 4.582144613371633,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      10550,
+      9.022583525878634
+     ],
+     [
+      "Lanka Gas",
+      17350,
+      58.4732617042383
+     ],
+     [
+      "Dialog Axiata",
+      16000,
+      17.309022795340503
+     ],
+     [
+      "Dialog Axiata",
+      11150,
+      42.51412839434275
+     ],
+     [
+      "Hospital Pharmacy",
+      14450,
+      51.557968385994656
+     ],
+     [
+      "Keells",
+      3050,
+      47.72738886754993
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P009",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 29000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 48.50519623993776,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      15400,
+      54.217711953687996
+     ],
+     [
+      "Hospital Pharmacy",
+      19100,
+      12.490214231775003
+     ],
+     [
+      "CEB Electricity",
+      19950,
+      45.264641516582856
+     ],
+     [
+      "CEB Electricity",
+      5100,
+      58.99504500413851
+     ],
+     [
+      "Keells",
+      6850,
+      49.604721146689855
+     ],
+     [
+      "Dialog Axiata",
+      14200,
+      44.659361326561054
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P010",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 94500,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 225.2338380851346,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      11450,
+      25.633730750112132
+     ],
+     [
+      "Keells",
+      15300,
+      30.589605267542005
+     ],
+     [
+      "Hospital Pharmacy",
+      13650,
+      14.646545033359248
+     ],
+     [
+      "CEB Electricity",
+      6350,
+      40.421086416654035
+     ],
+     [
+      "CEB Electricity",
+      7700,
+      46.2309733844161
+     ],
+     [
+      "Hospital Pharmacy",
+      18950,
+      19.481419243981186
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P011",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 89500,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 6.381498180103911,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      19550,
+      31.55050670578277
+     ],
+     [
+      "CEB Electricity",
+      12750,
+      40.00022494296905
+     ],
+     [
+      "CEB Electricity",
+      18250,
+      39.11886321642928
+     ],
+     [
+      "Dialog Axiata",
+      13350,
+      52.112315015600096
+     ],
+     [
+      "Lanka Gas",
+      9000,
+      51.549325851993345
+     ],
+     [
+      "Keells",
+      4900,
+      16.997528242276545
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P012",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 299000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      15400,
+      31.291800952670012
+     ],
+     [
+      "Dialog Axiata",
+      9550,
+      39.97132218098972
+     ],
+     [
+      "CEB Electricity",
+      16300,
+      58.441150894018705
+     ],
+     [
+      "Keells",
+      10050,
+      45.88439909423765
+     ],
+     [
+      "CEB Electricity",
+      14900,
+      14.350201298454252
+     ],
+     [
+      "Dialog Axiata",
+      2000,
+      37.49467663293231
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P013",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 145000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 0.10805963587434439,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": true,
+    "history": [
+     [
+      "Dialog Axiata",
+      13100,
+      34.05392285433419
+     ],
+     [
+      "Keells",
+      14400,
+      11.167297627549342
+     ],
+     [
+      "CEB Electricity",
+      7050,
+      56.89472520395371
+     ],
+     [
+      "Dialog Axiata",
+      8700,
+      17.29706684855219
+     ],
+     [
+      "Lanka Gas",
+      1500,
+      34.56119750874989
+     ],
+     [
+      "Keells",
+      6650,
+      22.39963658490523
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P014",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 18000,
+    "payee": "Lanka Gas",
+    "new_payee": false,
+    "swap_h": 55.22782289187453,
+    "imei_h": 54.7261739507543,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      18229,
+      45.69247416227598
+     ],
+     [
+      "Lanka Gas",
+      14534,
+      39.68899369171592
+     ],
+     [
+      "Lanka Gas",
+      15718,
+      8.283138691446222
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P015",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 29850,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 17.292653040141623,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      34810,
+      52.76264871138472
+     ],
+     [
+      "Water Board",
+      24395,
+      59.08664370452914
+     ],
+     [
+      "Water Board",
+      35081,
+      77.78332277852546
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P016",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 23750,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      22750,
+      11.476622501130489
+     ],
+     [
+      "Water Board",
+      26802,
+      14.777363019657145
+     ],
+     [
+      "Water Board",
+      24536,
+      73.49869254630336
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P017",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 43500,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 37.38227932830543,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      19900,
+      14.05308397808085
+     ],
+     [
+      "Hospital Pharmacy",
+      3400,
+      26.13280920909945
+     ],
+     [
+      "Dialog Axiata",
+      16200,
+      45.33109282223315
+     ],
+     [
+      "Keells",
+      6550,
+      11.010348909265897
+     ],
+     [
+      "CEB Electricity",
+      6700,
+      53.68864619254147
+     ],
+     [
+      "Keells",
+      2150,
+      26.946161888450526
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P018",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 51000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 231.85438515779893,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      14750,
+      25.241337530824374
+     ],
+     [
+      "Water Board",
+      15750,
+      38.11046028662884
+     ],
+     [
+      "Keells",
+      17250,
+      39.0051721111761
+     ],
+     [
+      "CEB Electricity",
+      16100,
+      6.718656748568463
+     ],
+     [
+      "Lanka Gas",
+      15800,
+      24.072991689978476
+     ],
+     [
+      "Hospital Pharmacy",
+      2400,
+      36.13535837763238
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P019",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 464000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 1.8568540067142427,
+    "imei_h": 1.8568540067142427,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": true,
+    "history": [
+     [
+      "Lanka Gas",
+      13850,
+      11.585838677013555
+     ],
+     [
+      "Hospital Pharmacy",
+      4500,
+      16.43298866252052
+     ],
+     [
+      "Keells",
+      11700,
+      29.914234167667228
+     ],
+     [
+      "Water Board",
+      19950,
+      29.747824396999672
+     ],
+     [
+      "Dialog Axiata",
+      11650,
+      18.424709811726938
+     ],
+     [
+      "Dialog Axiata",
+      7850,
+      10.010188688045929
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P020",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 12450,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      14558,
+      34.03392962800878
+     ],
+     [
+      "Water Board",
+      11197,
+      20.94320596998631
+     ],
+     [
+      "Water Board",
+      13843,
+      13.893560777295429
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P021",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 27450,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": 47.468288996043,
+    "imei_h": 46.57126256316423,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      23655,
+      59.560631560750124
+     ],
+     [
+      "Dialog Axiata",
+      29209,
+      18.294487850545078
+     ],
+     [
+      "Dialog Axiata",
+      31653,
+      77.66322435197964
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P022",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 2400,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 1.1931583487135797,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      18900,
+      8.260222968842822
+     ],
+     [
+      "Lanka Gas",
+      18250,
+      51.04698472135552
+     ],
+     [
+      "CEB Electricity",
+      6250,
+      33.23338537684421
+     ],
+     [
+      "Hospital Pharmacy",
+      13450,
+      59.19843149623554
+     ],
+     [
+      "CEB Electricity",
+      3350,
+      22.472540933804893
+     ],
+     [
+      "CEB Electricity",
+      18900,
+      42.22890444958422
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P023",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 2800,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 2.4426072252255295,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      16500,
+      52.69628368024501
+     ],
+     [
+      "Lanka Gas",
+      4200,
+      58.6453678221631
+     ],
+     [
+      "Lanka Gas",
+      14150,
+      55.25621088220683
+     ],
+     [
+      "Water Board",
+      11400,
+      34.698965478331516
+     ],
+     [
+      "Keells",
+      16250,
+      16.02368014546453
+     ],
+     [
+      "Hospital Pharmacy",
+      18750,
+      17.871772289431625
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P024",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 52500,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 214.9204491120992,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      14200,
+      55.450135683852835
+     ],
+     [
+      "Water Board",
+      6950,
+      56.07138658376593
+     ],
+     [
+      "Dialog Axiata",
+      3100,
+      32.90857144324127
+     ],
+     [
+      "Dialog Axiata",
+      6300,
+      17.986011104991725
+     ],
+     [
+      "Hospital Pharmacy",
+      5250,
+      13.755247414397626
+     ],
+     [
+      "Water Board",
+      5050,
+      26.37889480643313
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P025",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 25050,
+    "payee": "Lanka Gas",
+    "new_payee": false,
+    "swap_h": 13.565386132734996,
+    "imei_h": 13.288200592443733,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      25131,
+      66.13007428063909
+     ],
+     [
+      "Lanka Gas",
+      25127,
+      25.831217544851352
+     ],
+     [
+      "Lanka Gas",
+      25282,
+      71.07031836984308
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P026",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 98000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 64.82151284990994,
+    "imei_h": 56.82173191634714,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      12600,
+      43.09770342795712
+     ],
+     [
+      "CEB Electricity",
+      10000,
+      13.664311690606313
+     ],
+     [
+      "Keells",
+      1550,
+      25.02777437044873
+     ],
+     [
+      "Water Board",
+      19500,
+      35.08903557653996
+     ],
+     [
+      "Dialog Axiata",
+      2150,
+      53.531371444651
+     ],
+     [
+      "Dialog Axiata",
+      8100,
+      5.058790321970753
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P027",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 142000,
+    "payee": "Perera and Sons",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Perera and Sons",
+      133490,
+      43.76058526152711
+     ],
+     [
+      "Perera and Sons",
+      158863,
+      12.950932357293961
+     ],
+     [
+      "Perera and Sons",
+      118916,
+      27.435627953224476
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P028",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 795000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 3.050978930328015,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 1.990260979678267,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      9650,
+      15.215503077907233
+     ],
+     [
+      "Dialog Axiata",
+      4350,
+      53.629230073960514
+     ],
+     [
+      "Lanka Gas",
+      5000,
+      8.56422522503009
+     ],
+     [
+      "Water Board",
+      19850,
+      32.9028482284172
+     ],
+     [
+      "Dialog Axiata",
+      13500,
+      10.529834523297547
+     ],
+     [
+      "Keells",
+      19850,
+      10.628283137433716
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P029",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 91000,
+    "payee": "Perera and Sons",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Perera and Sons",
+      81813,
+      36.14837862559235
+     ],
+     [
+      "Perera and Sons",
+      104519,
+      13.80185368640998
+     ],
+     [
+      "Perera and Sons",
+      89150,
+      47.559673458370696
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P030",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 30500,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 31.809024911294564,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      12850,
+      7.507103243663336
+     ],
+     [
+      "CEB Electricity",
+      1550,
+      24.522941609514003
+     ],
+     [
+      "CEB Electricity",
+      11200,
+      34.376221093045494
+     ],
+     [
+      "Keells",
+      12300,
+      37.400038408897586
+     ],
+     [
+      "Dialog Axiata",
+      8300,
+      50.565943577286596
+     ],
+     [
+      "Dialog Axiata",
+      4000,
+      56.51250037612507
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P031",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 46500,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 35.78789569453454,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      7000,
+      6.216451248524253
+     ],
+     [
+      "Water Board",
+      12650,
+      27.259235347088207
+     ],
+     [
+      "Hospital Pharmacy",
+      6000,
+      51.90902269372016
+     ],
+     [
+      "Hospital Pharmacy",
+      12100,
+      46.20050311532661
+     ],
+     [
+      "Keells",
+      17150,
+      41.7342656830108
+     ],
+     [
+      "Hospital Pharmacy",
+      17800,
+      47.572659554280925
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P032",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 120000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": 8.350118592283927,
+    "imei_h": 7.850118592283927,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      129997,
+      35
+     ],
+     [
+      "Galle Tuition Centre",
+      130332,
+      27
+     ],
+     [
+      "Galle Tuition Centre",
+      109790,
+      19
+     ],
+     [
+      "Galle Tuition Centre",
+      110167,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P033",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 105000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 69.38916340297185,
+    "imei_h": 35.97852596169012,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      12950,
+      12.96137167072552
+     ],
+     [
+      "Hospital Pharmacy",
+      18000,
+      39.50326683825596
+     ],
+     [
+      "Hospital Pharmacy",
+      14450,
+      32.80475692944168
+     ],
+     [
+      "Lanka Gas",
+      15450,
+      36.26637247146344
+     ],
+     [
+      "CEB Electricity",
+      16800,
+      37.12338342434313
+     ],
+     [
+      "Hospital Pharmacy",
+      14150,
+      43.132937441460335
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P034",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 308000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": 2.052825614777014,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      3000,
+      3.0
+     ],
+     [
+      "CEB Electricity",
+      6400,
+      17.87966613090011
+     ],
+     [
+      "Dialog Axiata",
+      10250,
+      35.64616924684492
+     ],
+     [
+      "Keells",
+      10150,
+      12.943146068775572
+     ],
+     [
+      "Keells",
+      6050,
+      14.053901319763428
+     ],
+     [
+      "Lanka Gas",
+      17450,
+      5.363372965303489
+     ],
+     [
+      "Water Board",
+      10150,
+      35.941293965044295
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P035",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 70000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 31.67448405417597,
+    "imei_h": 55.48479508182629,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      8450,
+      29.826239911608386
+     ],
+     [
+      "CEB Electricity",
+      13100,
+      39.44245524130323
+     ],
+     [
+      "Hospital Pharmacy",
+      6000,
+      19.508609214293116
+     ],
+     [
+      "Keells",
+      16250,
+      46.154595362303816
+     ],
+     [
+      "Lanka Gas",
+      18100,
+      10.056806029837364
+     ],
+     [
+      "Lanka Gas",
+      2700,
+      45.52335806982378
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P036",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 2700,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 5.347791061022245,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      19600,
+      50.72086068474966
+     ],
+     [
+      "Lanka Gas",
+      16900,
+      37.15675304510371
+     ],
+     [
+      "Dialog Axiata",
+      8450,
+      42.665207726441274
+     ],
+     [
+      "Lanka Gas",
+      15750,
+      17.88943040677517
+     ],
+     [
+      "Keells",
+      6750,
+      5.092675184338711
+     ],
+     [
+      "Water Board",
+      6450,
+      13.650424311052006
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P037",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 8300,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      7118,
+      16.48104114164252
+     ],
+     [
+      "Dialog Axiata",
+      7664,
+      66.76109785664227
+     ],
+     [
+      "Dialog Axiata",
+      7240,
+      49.87521178369757
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P038",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 196000,
+    "payee": "Perera and Sons",
+    "new_payee": false,
+    "swap_h": 1.3081673969797323,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Perera and Sons",
+      3100,
+      40.0
+     ],
+     [
+      "Perera and Sons",
+      5850,
+      22.0
+     ],
+     [
+      "Lanka Gas",
+      18800,
+      8.00398083312123
+     ],
+     [
+      "Lanka Gas",
+      11150,
+      50.36159337711767
+     ],
+     [
+      "Keells",
+      12150,
+      55.52463276129711
+     ],
+     [
+      "Keells",
+      2750,
+      42.397952052152576
+     ],
+     [
+      "Lanka Gas",
+      12450,
+      56.57456711878511
+     ],
+     [
+      "Dialog Axiata",
+      10300,
+      27.682940253498334
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P039",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 214000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 1.5108468262329806,
+    "imei_h": 1.5108468262329806,
+    "loc_h": 5.223693001841679,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": true,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      11200,
+      25.727619751268563
+     ],
+     [
+      "Water Board",
+      15400,
+      32.39802424060851
+     ],
+     [
+      "Lanka Gas",
+      19400,
+      11.923059096719506
+     ],
+     [
+      "Lanka Gas",
+      11300,
+      48.467154185901386
+     ],
+     [
+      "Dialog Axiata",
+      3200,
+      54.323457357771325
+     ],
+     [
+      "Keells",
+      8900,
+      29.52221157961352
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P040",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 57500,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 2.277475668002947,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": 7.106355932176748,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      19800,
+      41.729601784927894
+     ],
+     [
+      "Keells",
+      19150,
+      22.17990376795505
+     ],
+     [
+      "Lanka Gas",
+      17850,
+      27.77440147775781
+     ],
+     [
+      "CEB Electricity",
+      17500,
+      59.81411955596582
+     ],
+     [
+      "Water Board",
+      13400,
+      26.490211412621612
+     ],
+     [
+      "Keells",
+      5250,
+      5.323212808959427
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P041",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 251000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": 3.6490809011384195,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      3000,
+      3.0
+     ],
+     [
+      "Lanka Gas",
+      13500,
+      47.891567914604735
+     ],
+     [
+      "Keells",
+      8050,
+      51.78682973738734
+     ],
+     [
+      "Water Board",
+      14550,
+      42.80983242351713
+     ],
+     [
+      "Keells",
+      14050,
+      31.486294158907437
+     ],
+     [
+      "Hospital Pharmacy",
+      16300,
+      24.688758205422737
+     ],
+     [
+      "Hospital Pharmacy",
+      7100,
+      31.375253287483424
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P042",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 28000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 65.39817655519394,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      16150,
+      19.53874708212411
+     ],
+     [
+      "Lanka Gas",
+      2400,
+      52.2058932839919
+     ],
+     [
+      "Keells",
+      11750,
+      36.90240273535311
+     ],
+     [
+      "CEB Electricity",
+      6150,
+      34.46356996623942
+     ],
+     [
+      "Keells",
+      15150,
+      25.43064217687753
+     ],
+     [
+      "Keells",
+      19800,
+      36.75482815534434
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P043",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 266000,
+    "payee": "Perera and Sons",
+    "new_payee": false,
+    "swap_h": 4.693137866847137,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Perera and Sons",
+      3000,
+      3.0
+     ],
+     [
+      "Keells",
+      5400,
+      42.63981510035057
+     ],
+     [
+      "Keells",
+      11000,
+      56.298061212388454
+     ],
+     [
+      "Hospital Pharmacy",
+      19700,
+      24.55101508696589
+     ],
+     [
+      "CEB Electricity",
+      6150,
+      26.00101811425857
+     ],
+     [
+      "CEB Electricity",
+      1750,
+      28.022037411845933
+     ],
+     [
+      "Keells",
+      13150,
+      42.118625822416504
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P044",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 13850,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      15928,
+      60.52006083962367
+     ],
+     [
+      "Water Board",
+      12675,
+      78.57258901946591
+     ],
+     [
+      "Water Board",
+      11734,
+      38.10484316853636
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P045",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 3100,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 31.380899772647798,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      2815,
+      17.328000270008765
+     ],
+     [
+      "Water Board",
+      3003,
+      73.62179476521985
+     ],
+     [
+      "Water Board",
+      3495,
+      26.6198490651566
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P046",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 184000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      3400,
+      23.8449711033651
+     ],
+     [
+      "Water Board",
+      10350,
+      43.06312228649201
+     ],
+     [
+      "Lanka Gas",
+      1950,
+      57.304206508108614
+     ],
+     [
+      "Lanka Gas",
+      8200,
+      42.953717223364734
+     ],
+     [
+      "CEB Electricity",
+      15550,
+      21.3949329690454
+     ],
+     [
+      "Hospital Pharmacy",
+      17450,
+      43.290823224929106
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P047",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 273000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      256292,
+      75.72669679851874
+     ],
+     [
+      "Galle Tuition Centre",
+      257216,
+      51.98620713078154
+     ],
+     [
+      "Galle Tuition Centre",
+      272311,
+      23.71095978701692
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P048",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 359000,
+    "payee": "S. Kumar Traders",
+    "new_payee": false,
+    "swap_h": 2.6709712742771963,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "S. Kumar Traders",
+      3000,
+      3.0
+     ],
+     [
+      "Keells",
+      7900,
+      13.396954770905895
+     ],
+     [
+      "Keells",
+      16150,
+      14.235201988542345
+     ],
+     [
+      "Hospital Pharmacy",
+      12750,
+      47.970480546149005
+     ],
+     [
+      "Hospital Pharmacy",
+      18200,
+      35.16755531239555
+     ],
+     [
+      "Hospital Pharmacy",
+      17000,
+      15.855378077889881
+     ],
+     [
+      "Hospital Pharmacy",
+      5450,
+      9.323826661744388
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P049",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 69500,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 3.5513385421018233,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": 1.9199378516305938,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      16600,
+      15.592762993726481
+     ],
+     [
+      "Lanka Gas",
+      17100,
+      41.97393947912066
+     ],
+     [
+      "Hospital Pharmacy",
+      17000,
+      11.47520584196603
+     ],
+     [
+      "Lanka Gas",
+      9950,
+      51.69552966570357
+     ],
+     [
+      "Water Board",
+      13500,
+      21.9516391831961
+     ],
+     [
+      "Dialog Axiata",
+      9400,
+      41.23634893603437
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P050",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 108000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 56.26037761420058,
+    "imei_h": 51.836250077072954,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      19450,
+      21.928067749930882
+     ],
+     [
+      "Dialog Axiata",
+      19700,
+      23.8487543979611
+     ],
+     [
+      "Hospital Pharmacy",
+      15000,
+      12.684534618693394
+     ],
+     [
+      "Water Board",
+      19650,
+      51.034358606785695
+     ],
+     [
+      "CEB Electricity",
+      2800,
+      45.74890590006101
+     ],
+     [
+      "Water Board",
+      9450,
+      8.047059809019173
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P051",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 26500,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 52.85956419461898,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      4450,
+      54.30954827922764
+     ],
+     [
+      "Water Board",
+      18250,
+      30.102156161490647
+     ],
+     [
+      "Water Board",
+      10800,
+      55.59492965345022
+     ],
+     [
+      "Dialog Axiata",
+      12450,
+      38.872643208730096
+     ],
+     [
+      "Dialog Axiata",
+      7400,
+      7.025818123979999
+     ],
+     [
+      "Dialog Axiata",
+      8950,
+      40.01144786553239
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P052",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 47000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 40.43435739159506,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      8700,
+      31.94120902531264
+     ],
+     [
+      "CEB Electricity",
+      2200,
+      34.88479530053945
+     ],
+     [
+      "Dialog Axiata",
+      14750,
+      57.32294419208411
+     ],
+     [
+      "Dialog Axiata",
+      11100,
+      10.559784744633525
+     ],
+     [
+      "Lanka Gas",
+      9950,
+      16.274005654836337
+     ],
+     [
+      "Keells",
+      11000,
+      40.15937088870386
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P053",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 73500,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 16.8908491003647,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      17700,
+      17.809097294188398
+     ],
+     [
+      "CEB Electricity",
+      5000,
+      58.51308487754968
+     ],
+     [
+      "Lanka Gas",
+      5100,
+      9.131412174351755
+     ],
+     [
+      "Lanka Gas",
+      17500,
+      29.701262177283468
+     ],
+     [
+      "Water Board",
+      15850,
+      41.561557851833214
+     ],
+     [
+      "CEB Electricity",
+      3450,
+      37.78808861251053
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P054",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 233000,
+    "payee": "R. Jayawardena",
+    "new_payee": false,
+    "swap_h": 3.8538459645109553,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "R. Jayawardena",
+      4500,
+      40.0
+     ],
+     [
+      "R. Jayawardena",
+      5950,
+      22.0
+     ],
+     [
+      "Hospital Pharmacy",
+      3100,
+      59.807277934274154
+     ],
+     [
+      "Keells",
+      14850,
+      53.70807396122517
+     ],
+     [
+      "Lanka Gas",
+      12100,
+      26.916514758187173
+     ],
+     [
+      "CEB Electricity",
+      1600,
+      15.446743668674427
+     ],
+     [
+      "Keells",
+      12750,
+      41.19083596995608
+     ],
+     [
+      "Lanka Gas",
+      18350,
+      38.64570551129007
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P055",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 1455000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 3.0250801134051413,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 3.842263825204459,
+    "new_device": true,
+    "history": [
+     [
+      "Water Board",
+      16700,
+      28.784713371297823
+     ],
+     [
+      "CEB Electricity",
+      14550,
+      15.764370787883484
+     ],
+     [
+      "Lanka Gas",
+      18500,
+      15.616440309450068
+     ],
+     [
+      "Water Board",
+      15150,
+      31.099388723563496
+     ],
+     [
+      "Hospital Pharmacy",
+      9100,
+      49.650349016468645
+     ],
+     [
+      "Keells",
+      2250,
+      6.916991215368981
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P056",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 37050,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": 53.779786621849894,
+    "imei_h": 53.57719809464729,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      36272,
+      37.99786806670413
+     ],
+     [
+      "Water Board",
+      35454,
+      30.750545182997875
+     ],
+     [
+      "Water Board",
+      39586,
+      38.84038476098101
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P057",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 89000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 232.49466100538461,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      6050,
+      16.173824378537645
+     ],
+     [
+      "CEB Electricity",
+      2150,
+      51.6244485982591
+     ],
+     [
+      "Hospital Pharmacy",
+      3100,
+      46.32845341961463
+     ],
+     [
+      "Hospital Pharmacy",
+      6800,
+      10.493239963769579
+     ],
+     [
+      "CEB Electricity",
+      16150,
+      40.54761075433074
+     ],
+     [
+      "Water Board",
+      7400,
+      28.307096208362122
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P058",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 165000,
+    "payee": "Ocean Hardware",
+    "new_payee": false,
+    "swap_h": 4.308090213975605,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Ocean Hardware",
+      5850,
+      40.0
+     ],
+     [
+      "Ocean Hardware",
+      5200,
+      22.0
+     ],
+     [
+      "Hospital Pharmacy",
+      4600,
+      58.14954108636709
+     ],
+     [
+      "CEB Electricity",
+      8200,
+      40.46888056413392
+     ],
+     [
+      "Hospital Pharmacy",
+      16350,
+      31.23292327832849
+     ],
+     [
+      "Keells",
+      19000,
+      48.15433153146757
+     ],
+     [
+      "Lanka Gas",
+      7700,
+      20.394890519492918
+     ],
+     [
+      "Lanka Gas",
+      19500,
+      43.679613650638125
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P059",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 206000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 5.052526113497218,
+    "imei_h": 5.052526113497218,
+    "loc_h": 5.763685378960228,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      2500,
+      15.676337386720352
+     ],
+     [
+      "Hospital Pharmacy",
+      13450,
+      9.460063793875921
+     ],
+     [
+      "Dialog Axiata",
+      13850,
+      55.88384554059797
+     ],
+     [
+      "Dialog Axiata",
+      10600,
+      43.27025319332507
+     ],
+     [
+      "Hospital Pharmacy",
+      9300,
+      42.541167563197774
+     ],
+     [
+      "Dialog Axiata",
+      1600,
+      21.066116471976837
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P060",
+   "archetype": "mid_size_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mid_size_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 94000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 2.714016195365691,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": 5.989058780573013,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      10050,
+      13.939951860521958
+     ],
+     [
+      "CEB Electricity",
+      2450,
+      12.83732436773678
+     ],
+     [
+      "Keells",
+      3150,
+      39.22070273010072
+     ],
+     [
+      "Water Board",
+      15150,
+      14.442711271522755
+     ],
+     [
+      "Water Board",
+      6750,
+      33.663738142312994
+     ],
+     [
+      "CEB Electricity",
+      3500,
+      31.97803073708392
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P061",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 22000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 43.863503874606984,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      4450,
+      55.14580795793215
+     ],
+     [
+      "CEB Electricity",
+      1750,
+      35.300762661725244
+     ],
+     [
+      "Dialog Axiata",
+      4150,
+      15.973504696072597
+     ],
+     [
+      "Lanka Gas",
+      13400,
+      40.61781887178382
+     ],
+     [
+      "Keells",
+      16550,
+      14.605171106544736
+     ],
+     [
+      "Water Board",
+      2700,
+      39.42800982048357
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P062",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 295000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": 1.768793567518739,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      3000,
+      3.0
+     ],
+     [
+      "Water Board",
+      4350,
+      21.674277573782952
+     ],
+     [
+      "Keells",
+      2550,
+      50.534493260476076
+     ],
+     [
+      "Water Board",
+      16000,
+      12.722094052922948
+     ],
+     [
+      "Water Board",
+      13200,
+      5.824221306679225
+     ],
+     [
+      "CEB Electricity",
+      5400,
+      8.959977560323626
+     ],
+     [
+      "Water Board",
+      6150,
+      10.583156547075443
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P063",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 72000,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 38.07072995074,
+    "imei_h": 42.479696163139074,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      11350,
+      16.322935081629794
+     ],
+     [
+      "Keells",
+      10750,
+      14.784493631711078
+     ],
+     [
+      "Water Board",
+      16350,
+      59.69744416903467
+     ],
+     [
+      "CEB Electricity",
+      1800,
+      45.31942108877725
+     ],
+     [
+      "Lanka Gas",
+      19600,
+      33.282920130430426
+     ],
+     [
+      "Dialog Axiata",
+      18800,
+      10.845473976490027
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P064",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 2000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 1.4704238114349195,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      19800,
+      52.63453715369917
+     ],
+     [
+      "Keells",
+      12350,
+      16.747070434598847
+     ],
+     [
+      "Water Board",
+      9400,
+      57.05747700912801
+     ],
+     [
+      "Lanka Gas",
+      16650,
+      57.990751133856996
+     ],
+     [
+      "Water Board",
+      17100,
+      23.636374667692188
+     ],
+     [
+      "Dialog Axiata",
+      8500,
+      6.513560323453413
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P065",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 8550,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": 29.46259008279347,
+    "imei_h": 28.73739681234609,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      8743,
+      31.470714875518212
+     ],
+     [
+      "Dialog Axiata",
+      8612,
+      47.99181499137777
+     ],
+     [
+      "Dialog Axiata",
+      9522,
+      15.639878031554836
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P066",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 96000,
+    "payee": "Perera and Sons",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Perera and Sons",
+      95576,
+      10.822922507415512
+     ],
+     [
+      "Perera and Sons",
+      102459,
+      63.04910236732255
+     ],
+     [
+      "Perera and Sons",
+      98804,
+      71.03440245182395
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P067",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 43000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 44.834677783053294,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      10750,
+      25.861783057693714
+     ],
+     [
+      "Hospital Pharmacy",
+      5800,
+      30.3499406351032
+     ],
+     [
+      "Lanka Gas",
+      12500,
+      42.907913114237914
+     ],
+     [
+      "Lanka Gas",
+      13450,
+      24.166699439190023
+     ],
+     [
+      "Water Board",
+      11150,
+      52.73990244694675
+     ],
+     [
+      "Keells",
+      13750,
+      45.809298923487695
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P068",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 68000,
+    "payee": "Ocean Hardware",
+    "new_payee": false,
+    "swap_h": 10.165993266944282,
+    "imei_h": 9.665993266944282,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Ocean Hardware",
+      67806,
+      35
+     ],
+     [
+      "Ocean Hardware",
+      74426,
+      27
+     ],
+     [
+      "Ocean Hardware",
+      62553,
+      19
+     ],
+     [
+      "Ocean Hardware",
+      64160,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P069",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 194000,
+    "payee": "Ocean Hardware",
+    "new_payee": false,
+    "swap_h": 3.0198456997533025,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Ocean Hardware",
+      3000,
+      3.0
+     ],
+     [
+      "Hospital Pharmacy",
+      8900,
+      57.447435364046726
+     ],
+     [
+      "Dialog Axiata",
+      19900,
+      57.84683336733245
+     ],
+     [
+      "Keells",
+      5400,
+      12.111455210432707
+     ],
+     [
+      "CEB Electricity",
+      16500,
+      39.88641448784218
+     ],
+     [
+      "Keells",
+      13400,
+      44.63876089028473
+     ],
+     [
+      "Dialog Axiata",
+      8050,
+      40.133806658450126
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P070",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 91000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 19.102066396411644,
+    "imei_h": 18.602066396411644,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      84313,
+      35
+     ],
+     [
+      "K.D. Enterprises",
+      96827,
+      27
+     ],
+     [
+      "K.D. Enterprises",
+      91159,
+      19
+     ],
+     [
+      "K.D. Enterprises",
+      98040,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P071",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 85000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      7400,
+      11.902033187278736
+     ],
+     [
+      "Lanka Gas",
+      19100,
+      41.023155504398076
+     ],
+     [
+      "Hospital Pharmacy",
+      2500,
+      54.47431555318737
+     ],
+     [
+      "Hospital Pharmacy",
+      16250,
+      26.580839879019777
+     ],
+     [
+      "Keells",
+      8800,
+      31.483754999085708
+     ],
+     [
+      "Keells",
+      2650,
+      8.704118871366367
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P072",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 2200,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 2.977479586948563,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      5300,
+      19.01040395536541
+     ],
+     [
+      "CEB Electricity",
+      16150,
+      30.28446011044759
+     ],
+     [
+      "CEB Electricity",
+      11400,
+      24.530781339624113
+     ],
+     [
+      "CEB Electricity",
+      5800,
+      36.87747358275338
+     ],
+     [
+      "Water Board",
+      17850,
+      33.702218775858015
+     ],
+     [
+      "Keells",
+      10850,
+      16.10282969030237
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P073",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 11500,
+    "payee": "Keells",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 8.634041979223316,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      10665,
+      59.99486013016537
+     ],
+     [
+      "Keells",
+      9289,
+      47.891617842199615
+     ],
+     [
+      "Keells",
+      11226,
+      9.301902619546707
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P074",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 364000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 7.567495978132914,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      3400,
+      40.0
+     ],
+     [
+      "K.D. Enterprises",
+      6150,
+      22.0
+     ],
+     [
+      "Hospital Pharmacy",
+      10700,
+      41.82476938723824
+     ],
+     [
+      "Water Board",
+      18400,
+      7.8963476005684985
+     ],
+     [
+      "CEB Electricity",
+      1700,
+      5.810126130158119
+     ],
+     [
+      "Hospital Pharmacy",
+      14200,
+      39.0023054136517
+     ],
+     [
+      "Keells",
+      7250,
+      45.11930575971725
+     ],
+     [
+      "Dialog Axiata",
+      19200,
+      50.920337749630704
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P075",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 77000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": false,
+    "swap_h": 10.814178186843746,
+    "imei_h": 10.314178186843746,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Galle Tuition Centre",
+      76455,
+      35
+     ],
+     [
+      "Galle Tuition Centre",
+      76481,
+      27
+     ],
+     [
+      "Galle Tuition Centre",
+      71124,
+      19
+     ],
+     [
+      "Galle Tuition Centre",
+      83062,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P076",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 51000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 217.98861232997996,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      7900,
+      12.801287349616661
+     ],
+     [
+      "CEB Electricity",
+      2050,
+      12.61212053220262
+     ],
+     [
+      "Hospital Pharmacy",
+      13250,
+      43.335424801189625
+     ],
+     [
+      "Hospital Pharmacy",
+      2350,
+      52.10738876816633
+     ],
+     [
+      "Water Board",
+      5200,
+      57.50133697000133
+     ],
+     [
+      "Lanka Gas",
+      18000,
+      8.627163010718693
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P077",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 43500,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 67.28472613377185,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      10700,
+      11.045778368630426
+     ],
+     [
+      "Hospital Pharmacy",
+      15700,
+      31.96604381006415
+     ],
+     [
+      "Hospital Pharmacy",
+      11900,
+      10.750684846462836
+     ],
+     [
+      "Water Board",
+      8100,
+      27.069881231097522
+     ],
+     [
+      "Keells",
+      18000,
+      45.98708353742592
+     ],
+     [
+      "Keells",
+      17950,
+      6.384571756849059
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P078",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 16300,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      16841,
+      12.45406748020211
+     ],
+     [
+      "Dialog Axiata",
+      16857,
+      11.570430564063546
+     ],
+     [
+      "Dialog Axiata",
+      14481,
+      48.079872651470666
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P079",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 187000,
+    "payee": "Ocean Hardware",
+    "new_payee": false,
+    "swap_h": 7.063303174582359,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Ocean Hardware",
+      6450,
+      40.0
+     ],
+     [
+      "Ocean Hardware",
+      7400,
+      22.0
+     ],
+     [
+      "CEB Electricity",
+      5450,
+      41.68511967992426
+     ],
+     [
+      "Keells",
+      13050,
+      14.564738166145153
+     ],
+     [
+      "Hospital Pharmacy",
+      4850,
+      7.033770443397963
+     ],
+     [
+      "CEB Electricity",
+      18400,
+      41.064459202725104
+     ],
+     [
+      "Water Board",
+      17650,
+      12.628270896223952
+     ],
+     [
+      "Water Board",
+      11900,
+      19.19014917637987
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P080",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 257000,
+    "payee": "S. Kumar Traders",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "S. Kumar Traders",
+      294417,
+      28.046316645000594
+     ],
+     [
+      "S. Kumar Traders",
+      248292,
+      33.831523903876985
+     ],
+     [
+      "S. Kumar Traders",
+      296495,
+      76.95664668540736
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P081",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 915000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": 0.7706086436545228,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 2.0879441422096,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      15050,
+      59.86413929138232
+     ],
+     [
+      "Dialog Axiata",
+      7600,
+      15.203170447690434
+     ],
+     [
+      "Lanka Gas",
+      15300,
+      6.754152828086113
+     ],
+     [
+      "Hospital Pharmacy",
+      14900,
+      51.15198497149049
+     ],
+     [
+      "Water Board",
+      9700,
+      10.992669836863055
+     ],
+     [
+      "CEB Electricity",
+      6700,
+      24.330677301511717
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P082",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 121000,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      15800,
+      34.29258186210835
+     ],
+     [
+      "Lanka Gas",
+      7600,
+      17.267292020675182
+     ],
+     [
+      "Dialog Axiata",
+      16400,
+      50.008311882895526
+     ],
+     [
+      "Hospital Pharmacy",
+      16350,
+      15.995489086733231
+     ],
+     [
+      "Keells",
+      8100,
+      6.593908290775097
+     ],
+     [
+      "CEB Electricity",
+      16100,
+      30.973203437437043
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P083",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 182000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 1.8501878288031368,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      6300,
+      40.0
+     ],
+     [
+      "K.D. Enterprises",
+      4700,
+      22.0
+     ],
+     [
+      "Lanka Gas",
+      11750,
+      55.17826901070692
+     ],
+     [
+      "Water Board",
+      9550,
+      28.2313730108474
+     ],
+     [
+      "Lanka Gas",
+      2500,
+      20.903153390501103
+     ],
+     [
+      "Water Board",
+      16800,
+      27.20513361211643
+     ],
+     [
+      "Lanka Gas",
+      19700,
+      53.01305597911268
+     ],
+     [
+      "Water Board",
+      19550,
+      41.00075347029129
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P084",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 77000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 230.84057773155538,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      18550,
+      58.991337206870256
+     ],
+     [
+      "Lanka Gas",
+      10200,
+      51.18411972510819
+     ],
+     [
+      "Hospital Pharmacy",
+      1600,
+      6.45842227374591
+     ],
+     [
+      "Hospital Pharmacy",
+      5850,
+      53.66172881369513
+     ],
+     [
+      "Dialog Axiata",
+      8750,
+      37.19327635526008
+     ],
+     [
+      "Lanka Gas",
+      18350,
+      12.952720350103442
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P085",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 219000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      180514,
+      58.50742553391852
+     ],
+     [
+      "K.D. Enterprises",
+      231888,
+      79.50290764159766
+     ],
+     [
+      "K.D. Enterprises",
+      247200,
+      28.490878310778744
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P086",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 22900,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 4.670892361790075,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      26425,
+      19.72125231676358
+     ],
+     [
+      "Dialog Axiata",
+      24437,
+      24.107276228260663
+     ],
+     [
+      "Dialog Axiata",
+      24789,
+      79.57322809937271
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P087",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 184000,
+    "payee": "K.D. Enterprises",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": true,
+    "history": [
+     [
+      "Lanka Gas",
+      19650,
+      41.1497561004811
+     ],
+     [
+      "Water Board",
+      4400,
+      35.155705788762205
+     ],
+     [
+      "CEB Electricity",
+      1750,
+      58.39895974807704
+     ],
+     [
+      "Hospital Pharmacy",
+      3400,
+      46.22229256741229
+     ],
+     [
+      "Dialog Axiata",
+      9550,
+      52.945861039417224
+     ],
+     [
+      "Dialog Axiata",
+      2000,
+      16.70288857901965
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P088",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 5900,
+    "payee": "Hospital Pharmacy",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      4949,
+      59.27197513372306
+     ],
+     [
+      "Hospital Pharmacy",
+      6051,
+      52.56869070849588
+     ],
+     [
+      "Hospital Pharmacy",
+      5891,
+      46.28385775377337
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P089",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 4150,
+    "payee": "Lanka Gas",
+    "new_payee": false,
+    "swap_h": 13.095755607345627,
+    "imei_h": 13.053556712634332,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      3482,
+      40.556666735146315
+     ],
+     [
+      "Lanka Gas",
+      3366,
+      72.36886961533978
+     ],
+     [
+      "Lanka Gas",
+      3425,
+      31.44418189005559
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P090",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 565000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 1.6565717859360316,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 3.786976661545696,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      8200,
+      23.423400243170022
+     ],
+     [
+      "Lanka Gas",
+      2300,
+      46.0540839613599
+     ],
+     [
+      "Hospital Pharmacy",
+      7350,
+      20.159668001214584
+     ],
+     [
+      "CEB Electricity",
+      14850,
+      37.75624864105342
+     ],
+     [
+      "Hospital Pharmacy",
+      19000,
+      8.593265498683735
+     ],
+     [
+      "Dialog Axiata",
+      3500,
+      44.356415291300195
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P091",
+   "archetype": "routine_bill",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "routine_bill",
+    "group": "benign",
+    "fraud": false,
+    "amount": 2400,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      2336,
+      13.029590497372563
+     ],
+     [
+      "Dialog Axiata",
+      2007,
+      38.56538161826101
+     ],
+     [
+      "Dialog Axiata",
+      2713,
+      16.91374120277448
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P092",
+   "archetype": "split_payment",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "split_payment",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 43000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 56.31870003067812,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      12200,
+      11.933137538827626
+     ],
+     [
+      "Keells",
+      13400,
+      43.31101088290455
+     ],
+     [
+      "Lanka Gas",
+      5050,
+      21.582923207509694
+     ],
+     [
+      "Hospital Pharmacy",
+      16800,
+      38.95328487085319
+     ],
+     [
+      "Hospital Pharmacy",
+      4400,
+      18.616956805987606
+     ],
+     [
+      "Water Board",
+      12650,
+      24.174764594814473
+     ]
+    ],
+    "note": "one of several payments, each just under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P093",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 100000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      16450,
+      44.77203785882959
+     ],
+     [
+      "Water Board",
+      19150,
+      25.054973694902635
+     ],
+     [
+      "Dialog Axiata",
+      3400,
+      30.854399024090462
+     ],
+     [
+      "Water Board",
+      5300,
+      39.32365185908
+     ],
+     [
+      "Lanka Gas",
+      17050,
+      31.371038444384602
+     ],
+     [
+      "Hospital Pharmacy",
+      7850,
+      40.372320336571455
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P094",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 16500,
+    "payee": "Water Board",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 12.522710330622111,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      19541,
+      16.125196985349007
+     ],
+     [
+      "Water Board",
+      19262,
+      24.455877467707605
+     ],
+     [
+      "Water Board",
+      18984,
+      14.05241122186651
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P095",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 1400,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 1.9034663739005078,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      6850,
+      36.78263121130834
+     ],
+     [
+      "Water Board",
+      8950,
+      33.446955175193324
+     ],
+     [
+      "Dialog Axiata",
+      6050,
+      55.743997878155014
+     ],
+     [
+      "Keells",
+      8400,
+      10.836504961861355
+     ],
+     [
+      "Hospital Pharmacy",
+      10050,
+      9.495669294808224
+     ],
+     [
+      "Water Board",
+      12550,
+      23.970691192374705
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P096",
+   "archetype": "legit_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 11150,
+    "payee": "Lanka Gas",
+    "new_payee": false,
+    "swap_h": 36.01335575362578,
+    "imei_h": 35.75399095835557,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Lanka Gas",
+      10788,
+      17.4373047082508
+     ],
+     [
+      "Lanka Gas",
+      12978,
+      33.47244972463464
+     ],
+     [
+      "Lanka Gas",
+      10963,
+      50.0011115870132
+     ]
+    ],
+    "note": "customer replaced their phone and SIM"
+   }
+  },
+  {
+   "id": "P097",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 87000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 6.737069784227553,
+    "imei_h": 6.237069784227553,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      80748,
+      35
+     ],
+     [
+      "K.D. Enterprises",
+      84284,
+      27
+     ],
+     [
+      "K.D. Enterprises",
+      83799,
+      19
+     ],
+     [
+      "K.D. Enterprises",
+      92920,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P098",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 535000,
+    "payee": "Ocean Hardware",
+    "new_payee": true,
+    "swap_h": 2.9507747886025353,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 0.9713234536739266,
+    "new_device": true,
+    "history": [
+     [
+      "CEB Electricity",
+      19750,
+      19.56902238989686
+     ],
+     [
+      "CEB Electricity",
+      5350,
+      28.158315140129172
+     ],
+     [
+      "Hospital Pharmacy",
+      19500,
+      14.525552413469523
+     ],
+     [
+      "Dialog Axiata",
+      9200,
+      39.11692052349031
+     ],
+     [
+      "Hospital Pharmacy",
+      5850,
+      34.62105253029085
+     ],
+     [
+      "Hospital Pharmacy",
+      15550,
+      47.88628255015548
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P099",
+   "archetype": "patient_mule",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "patient_mule",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 171000,
+    "payee": "R. Jayawardena",
+    "new_payee": false,
+    "swap_h": 5.249732679951878,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "R. Jayawardena",
+      7500,
+      40.0
+     ],
+     [
+      "R. Jayawardena",
+      6150,
+      22.0
+     ],
+     [
+      "Keells",
+      1600,
+      42.6068594069417
+     ],
+     [
+      "CEB Electricity",
+      19750,
+      52.21568491196379
+     ],
+     [
+      "Dialog Axiata",
+      17600,
+      12.093266852037958
+     ],
+     [
+      "CEB Electricity",
+      6600,
+      36.29443532470518
+     ],
+     [
+      "Keells",
+      15050,
+      15.307568242804512
+     ],
+     [
+      "CEB Electricity",
+      8250,
+      46.098299840430634
+     ]
+    ],
+    "note": "mule paid small amounts weeks ago, so the payee looks established"
+   }
+  },
+  {
+   "id": "P100",
+   "archetype": "legit_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 105000,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": true,
+    "history": [
+     [
+      "Lanka Gas",
+      2450,
+      5.012830504574614
+     ],
+     [
+      "Dialog Axiata",
+      11450,
+      57.192181721318846
+     ],
+     [
+      "Lanka Gas",
+      1950,
+      53.08828075556008
+     ],
+     [
+      "Lanka Gas",
+      8450,
+      39.89252681936455
+     ],
+     [
+      "Water Board",
+      12650,
+      31.078330477746743
+     ],
+     [
+      "CEB Electricity",
+      17200,
+      59.62064969375927
+     ]
+    ],
+    "note": "paying a new tutor or supplier"
+   }
+  },
+  {
+   "id": "P101",
+   "archetype": "classic_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "classic_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 470000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 0.11027415331326937,
+    "imei_h": 0.11027415331326937,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Hospital Pharmacy",
+      6850,
+      25.472209964497047
+     ],
+     [
+      "Keells",
+      8700,
+      52.84845603558955
+     ],
+     [
+      "CEB Electricity",
+      8150,
+      28.54290132642613
+     ],
+     [
+      "Water Board",
+      17300,
+      20.43507375265689
+     ],
+     [
+      "CEB Electricity",
+      16950,
+      20.709275453709004
+     ],
+     [
+      "Dialog Axiata",
+      6100,
+      19.61504082376689
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P102",
+   "archetype": "legit_travel",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_travel",
+    "group": "benign",
+    "fraud": false,
+    "amount": 17000,
+    "payee": "Dialog Axiata",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": 21.076522151032105,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      16963,
+      31.547492254087917
+     ],
+     [
+      "Dialog Axiata",
+      15497,
+      65.57030380927623
+     ],
+     [
+      "Dialog Axiata",
+      14846,
+      72.46053526709835
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P103",
+   "archetype": "legit_rent_after_new_phone",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_rent_after_new_phone",
+    "group": "benign",
+    "fraud": false,
+    "amount": 82000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 10.459871113720597,
+    "imei_h": 9.959871113720597,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      88168,
+      35
+     ],
+     [
+      "K.D. Enterprises",
+      80262,
+      27
+     ],
+     [
+      "K.D. Enterprises",
+      76408,
+      19
+     ],
+     [
+      "K.D. Enterprises",
+      89379,
+      11
+     ]
+    ],
+    "note": "new phone, then the usual rent"
+   }
+  },
+  {
+   "id": "P104",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 71000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 63.84534515904135,
+    "imei_h": 39.39142487327308,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      5750,
+      40.746275400112786
+     ],
+     [
+      "Keells",
+      10650,
+      26.040826247786676
+     ],
+     [
+      "Keells",
+      18350,
+      20.802554169173206
+     ],
+     [
+      "CEB Electricity",
+      12900,
+      40.351963646009246
+     ],
+     [
+      "CEB Electricity",
+      12600,
+      23.24751171444889
+     ],
+     [
+      "Hospital Pharmacy",
+      15250,
+      21.74294258775779
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  },
+  {
+   "id": "P105",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 965000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 4.054094859433999,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 4.585011032698324,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      18650,
+      15.0616577303319
+     ],
+     [
+      "Hospital Pharmacy",
+      7100,
+      43.06604674089339
+     ],
+     [
+      "Dialog Axiata",
+      12750,
+      23.028989600899298
+     ],
+     [
+      "Water Board",
+      10000,
+      48.1108167992806
+     ],
+     [
+      "Lanka Gas",
+      2950,
+      15.852148544361418
+     ],
+     [
+      "Dialog Axiata",
+      6100,
+      8.56031641904287
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P106",
+   "archetype": "large_known_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "clear legitimate",
+   "borderline": false,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "large_known_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 80000,
+    "payee": "S. Kumar Traders",
+    "new_payee": false,
+    "swap_h": null,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "S. Kumar Traders",
+      68841,
+      55.413200742007774
+     ],
+     [
+      "S. Kumar Traders",
+      64386,
+      67.83873643291662
+     ],
+     [
+      "S. Kumar Traders",
+      69834,
+      28.29901200752511
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P107",
+   "archetype": "stale_swap",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "stale_swap",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 82000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 215.85434102931248,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Water Board",
+      4650,
+      5.071448153224326
+     ],
+     [
+      "Dialog Axiata",
+      6850,
+      46.2785146667258
+     ],
+     [
+      "CEB Electricity",
+      1600,
+      31.995264666251057
+     ],
+     [
+      "Keells",
+      14350,
+      50.39369408151921
+     ],
+     [
+      "Keells",
+      12450,
+      57.6463637184424
+     ],
+     [
+      "Lanka Gas",
+      6300,
+      56.91284394815001
+     ]
+    ],
+    "note": "attacker waits 8 to 10 days after the swap"
+   }
+  },
+  {
+   "id": "P108",
+   "archetype": "mule_already_added",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "mule_already_added",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 203000,
+    "payee": "K.D. Enterprises",
+    "new_payee": false,
+    "swap_h": 5.191856588234163,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "K.D. Enterprises",
+      3000,
+      3.0
+     ],
+     [
+      "Keells",
+      9250,
+      57.83374463898729
+     ],
+     [
+      "CEB Electricity",
+      4850,
+      24.82063766559166
+     ],
+     [
+      "Hospital Pharmacy",
+      2050,
+      38.532143738291154
+     ],
+     [
+      "Hospital Pharmacy",
+      15150,
+      59.944234551303595
+     ],
+     [
+      "CEB Electricity",
+      10950,
+      31.657155503663766
+     ],
+     [
+      "Dialog Axiata",
+      2150,
+      44.50012641293954
+     ]
+    ],
+    "note": "mule payee added earlier, so the payee is not new"
+   }
+  },
+  {
+   "id": "P109",
+   "archetype": "port_out_takeover",
+   "group": "attack",
+   "fraud": true,
+   "kind": "clear fraud",
+   "borderline": false,
+   "expected_decision": "block",
+   "scenario": {
+    "archetype": "port_out_takeover",
+    "group": "attack",
+    "fraud": true,
+    "amount": 1345000,
+    "payee": "R. Jayawardena",
+    "new_payee": true,
+    "swap_h": 1.4234836416738497,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": true,
+    "reset_h": 4.855321867480772,
+    "new_device": true,
+    "history": [
+     [
+      "Dialog Axiata",
+      5750,
+      17.179354724110716
+     ],
+     [
+      "Water Board",
+      3500,
+      39.297835806511785
+     ],
+     [
+      "Lanka Gas",
+      4950,
+      17.282827620788666
+     ],
+     [
+      "Keells",
+      18350,
+      8.10293925689065
+     ],
+     [
+      "Lanka Gas",
+      4200,
+      26.640298686844936
+     ],
+     [
+      "Dialog Axiata",
+      1950,
+      37.786992622949995
+     ]
+    ],
+    "note": ""
+   }
+  },
+  {
+   "id": "P110",
+   "archetype": "low_and_slow",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "low_and_slow",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 1100,
+    "payee": "Perera and Sons",
+    "new_payee": true,
+    "swap_h": 5.353334594725457,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Keells",
+      10500,
+      51.50830861214983
+     ],
+     [
+      "CEB Electricity",
+      17450,
+      40.19131404799832
+     ],
+     [
+      "CEB Electricity",
+      14550,
+      9.947642007065218
+     ],
+     [
+      "Water Board",
+      11950,
+      40.23481350345968
+     ],
+     [
+      "Hospital Pharmacy",
+      10850,
+      15.046865602276387
+     ],
+     [
+      "Dialog Axiata",
+      8350,
+      17.932073619547232
+     ]
+    ],
+    "note": "small test payment right after the swap"
+   }
+  },
+  {
+   "id": "P111",
+   "archetype": "sub_threshold",
+   "group": "adversarial",
+   "fraud": true,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "hold",
+   "scenario": {
+    "archetype": "sub_threshold",
+    "group": "adversarial",
+    "fraud": true,
+    "amount": 27000,
+    "payee": "S. Kumar Traders",
+    "new_payee": true,
+    "swap_h": 45.83753651541028,
+    "imei_h": null,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "CEB Electricity",
+      13300,
+      52.920707997687074
+     ],
+     [
+      "Water Board",
+      8950,
+      19.533191198054304
+     ],
+     [
+      "CEB Electricity",
+      2550,
+      50.14843770063083
+     ],
+     [
+      "Water Board",
+      12500,
+      36.815987411189695
+     ],
+     [
+      "Lanka Gas",
+      18850,
+      45.34373057713241
+     ],
+     [
+      "Dialog Axiata",
+      4550,
+      5.021976623088934
+     ]
+    ],
+    "note": "swap older than a day, amount under Rs. 50,000"
+   }
+  },
+  {
+   "id": "P112",
+   "archetype": "legit_swap_new_payee",
+   "group": "benign",
+   "fraud": false,
+   "kind": "borderline",
+   "borderline": true,
+   "expected_decision": "release",
+   "scenario": {
+    "archetype": "legit_swap_new_payee",
+    "group": "benign",
+    "fraud": false,
+    "amount": 80000,
+    "payee": "Galle Tuition Centre",
+    "new_payee": true,
+    "swap_h": 41.15715488873839,
+    "imei_h": 56.24071484833361,
+    "loc_h": null,
+    "port_out": false,
+    "reset_h": null,
+    "new_device": false,
+    "history": [
+     [
+      "Dialog Axiata",
+      10850,
+      5.272279232716882
+     ],
+     [
+      "Water Board",
+      16600,
+      12.91258276978965
+     ],
+     [
+      "Lanka Gas",
+      2250,
+      6.237178083364165
+     ],
+     [
+      "Water Board",
+      13150,
+      9.646549129538833
+     ],
+     [
+      "Lanka Gas",
+      17300,
+      13.538867765403548
+     ],
+     [
+      "Hospital Pharmacy",
+      16000,
+      37.81076212542806
+     ]
+    ],
+    "note": "new phone, then a genuine new payee"
+   }
+  }
+ ]
+}
