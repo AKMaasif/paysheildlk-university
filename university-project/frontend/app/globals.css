@@ -667,3 +667,21 @@ table.data tr.selected td { background: #e7f4f3; }
 
 /* A link inside a line of text must not rely on colour alone. */
 .fine a, .quiet a, .subtitle a { text-decoration: underline; text-underline-offset: 2px; }
+
+/* ---- buttons that submit or trigger: spinner, confirm state, and toasts ---- */
+.spin { display: inline-block; width: 0.9em; height: 0.9em; margin-right: 0.55em; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; vertical-align: -0.12em; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.is-busy { opacity: 0.85; cursor: progress; }
+.is-asking { outline: 2px solid #f5b83d; outline-offset: 2px; }
+.toaster { position: fixed; z-index: 9999; right: 20px; bottom: 56px; display: flex; flex-direction: column; gap: 10px; max-width: min(420px, calc(100vw - 32px)); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 12px; background: #0b2e33; color: #f4faf9; border-left: 5px solid #14b8a6; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28); font: 500 15px/1.35 "IBM Plex Sans", system-ui, sans-serif; animation: toast-in 0.28s ease-out; }
+.toast.error { border-left-color: #f0716b; }
+.toast.info { border-left-color: #f5b83d; }
+.toast-mark { flex: none; width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; background: #14b8a6; color: #06262a; }
+.toast.error .toast-mark { background: #f0716b; }
+.toast.info .toast-mark { background: #f5b83d; }
+.toast-text { flex: 1; }
+.toast-x { flex: none; background: none; border: 0; color: #9cc3bf; font-size: 20px; line-height: 1; cursor: pointer; padding: 0 2px; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) { .toaster { bottom: 16px; left: 16px; right: 16px; max-width: none; } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } .toast { animation: none; } }
