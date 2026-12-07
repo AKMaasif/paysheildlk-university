@@ -6,6 +6,9 @@ import { useEffect, useState } from "react";
 import { AppBar } from "@/components/CustomerChrome";
 import { FaceCapture, type Capture } from "@/components/FaceCapture";
 import { api, downloadAuthed, isSignedIn, wsUrl } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
+import { useToast } from "@/components/Toaster";
+import { customerOutcome, errorText, withMinimum } from "@/lib/action";
 
 type Prompt = {
   type?: string;
@@ -13,6 +16,7 @@ type Prompt = {
   face?: { token: string; steps: string[]; instructions: string[] };
   challenge?: string;
   retake?: boolean;
+  steps?: number;
   round?: number;
   notice?: string;
   questions?: { id: string; prompt: string }[];
@@ -20,6 +24,7 @@ type Prompt = {
 type Home = {
   customer: { full_name: string; bank: string; must_change_password?: boolean };
   open_cases?: number;
+  care?: { phone: string; hours: string };
   active: { id: string; status: string; amount_lkr: number; payee: string; pending_prompt: Prompt | null } | null;
   result: { id: string; status: string; amount_lkr: number; payee: string; sim_freeze_ref: string | null; steps: string[] } | null;
   notifications?: { id: string; title: string; body: string; channel: string }[];
@@ -59,6 +64,7 @@ export default function CustomerHome() {
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
 
   const active = home?.active || null;
   const prompt = active?.pending_prompt || null;
@@ -114,10 +120,13 @@ export default function CustomerHome() {
     setBusy(true);
     setError("");
     try {
-      await api(`/api/customer/cases/${active.id}/respond`, { portal: "customer", method: "POST", body: JSON.stringify({ decision }) });
+      const state = await withMinimum(() => api<{ status?: string }>(`/api/customer/cases/${active.id}/respond`, { portal: "customer", method: "POST", body: JSON.stringify({ decision }) }));
+      const told = customerOutcome(state?.status, decision === "yes" ? "answer-yes" : "answer-no");
+      toast[told.kind](told.text);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not send the answer");
+      toast.error(errorText(err, "Could not send your answer. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -129,11 +138,14 @@ export default function CustomerHome() {
     setBusy(true);
     setError("");
     try {
-      await api(`/api/customer/cases/${active.id}/verify`, { portal: "customer", method: "POST", body: JSON.stringify({ answers }) });
+      const state = await withMinimum(() => api<{ status?: string }>(`/api/customer/cases/${active.id}/verify`, { portal: "customer", method: "POST", body: JSON.stringify({ answers }) }));
+      const told = customerOutcome(state?.status, "questions");
+      toast[told.kind](told.text);
       setAnswers({});
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not check the answers");
+      toast.error(errorText(err, "Could not check your answers. Please try again."));
     } finally {
       setBusy(false);
     }
@@ -143,18 +155,25 @@ export default function CustomerHome() {
     if (!active) return;
     setBusy(true);
     setError("");
+    toast.info("Scan received. Checking your face…");
     try {
-      await api(`/api/customer/cases/${active.id}/liveness`, { portal: "customer", method: "POST", body: JSON.stringify(capture) });
+      const state = await withMinimum(() => api<{ status?: string }>(`/api/customer/cases/${active.id}/liveness`, { portal: "customer", method: "POST", body: JSON.stringify(capture) }));
+      const told = customerOutcome(state?.status, "face");
+      toast[told.kind](told.text);
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : "The face scan could not be sent");
+      toast.error(errorText(err, "The face scan could not be sent. Please try again."));
     } finally {
       setBusy(false);
     }
   }
 
   async function enableAlerts() {
-    if ("Notification" in window) await Notification.requestPermission();
+    if (!("Notification" in window)) return toast.error("This phone or browser cannot show alerts.");
+    const answer = await Notification.requestPermission();
+    if (answer === "granted") toast.success("Alerts are on. We will tell you when a payment needs you.");
+    else toast.info("Alerts stay off. You can turn them on in your browser settings.");
   }
 
   if (!home || !account) {
@@ -182,7 +201,12 @@ export default function CustomerHome() {
             </div>
           </div>
 
-          {error && <div className="cs-error" role="alert">{error}</div>}
+          {error && (
+            <div className="cs-error" role="alert">
+              {error}
+              {home?.care && <div className="cs-care-line">If this keeps happening, please contact customer care on <a href={`tel:${home.care.phone.replace(/\s/g, "")}`}>{home.care.phone}</a>.</div>}
+            </div>
+          )}
 
           {/* A payment waiting for the customer comes first. */}
           {active && (home?.open_cases || 0) > 1 && (
@@ -206,7 +230,7 @@ export default function CustomerHome() {
 
           {active && prompt?.type === "liveness" && (
             <section className="cs-panel alert" style={{ marginBottom: 24, maxWidth: 560 }}>
-              <span className="tag">Step 1 of 2 · Confirm it is you</span>
+              <span className="tag">{(prompt.steps ?? 2) > 1 ? "Step 1 of 2 · " : ""}Confirm it is you</span>
               <div className="cs-ask" style={{ fontSize: 22 }}>Scan your face again</div>
               <p style={{ color: "var(--cs-muted)", marginBottom: 14 }}>
                 We compare this scan with the one you made when you registered. It must show a live person following the instructions. {prompt.retake ? "Let us try once more." : ""}
@@ -249,8 +273,15 @@ export default function CustomerHome() {
               <p className="sub" style={{ marginBottom: 2 }}>{resultTag}</p>
               <div className="cs-ask" style={{ fontSize: 24 }}>{resultHeading}</div>
               <p>Rs {money(r.amount_lkr)} to {r.payee}.</p>
+              {home.care && (r.status === "closed_blocked" || r.status === "escalated") && (
+                <div className="cs-care" role="note">
+                  <div className="cs-care-title">Please contact customer care</div>
+                  <a className="cs-care-phone" href={`tel:${home.care.phone.replace(/\s/g, "")}`}>{home.care.phone}</a>
+                  <div className="cs-care-hours">{home.care.hours}. Use this number, not one from a text message.</div>
+                </div>
+              )}
               <ol className="cs-steps">{r.steps.map((step) => <li key={step}>{step}</li>)}</ol>
-              <button className="cs-btn primary small" style={{ marginTop: 14 }} onClick={() => downloadAuthed(`/api/customer/cases/${r.id}/receipt`, `PayShield-${r.id}-receipt.pdf`, "customer").catch((err) => setError(err instanceof Error ? err.message : "The receipt is not ready yet"))}>Download your receipt (PDF)</button>
+              <ActionButton className="cs-btn primary small" style={{ marginTop: 14 }} busyLabel="Preparing your receipt…" failure="The receipt is not ready yet." onAction={async () => { await downloadAuthed(`/api/customer/cases/${r.id}/receipt`, `PayShield-${r.id}-receipt.pdf`, "customer"); return "Your receipt was downloaded."; }}>Download your receipt (PDF)</ActionButton>
               <p style={{ color: "var(--cs-muted)", fontSize: 14, marginTop: 8 }}>The receipt lists every step and the exact time it happened.</p>
             </section>
           )}
