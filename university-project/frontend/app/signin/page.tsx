@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/components/Icons";
 import { api, setUser } from "@/lib/api";
+import { errorText, withMinimum } from "@/lib/action";
+import { useToast } from "@/components/Toaster";
 
 type Tab = "sign-in" | "request" | "activate";
 
@@ -13,6 +15,8 @@ export default function SignInPage() {
   const [email, setEmail] = useState("analyst@payshield.lk");
   const [password, setPassword] = useState("pilot-analyst");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const toast = useToast();
   const [info, setInfo] = useState("");
   const [server, setServer] = useState("checking");
   const [form, setForm] = useState({
@@ -35,15 +39,18 @@ export default function SignInPage() {
   async function signIn(event: React.FormEvent) {
     event.preventDefault();
     setError("");
+    setBusy(true);
     try {
-      const body = await api<{ user: unknown }>("/api/auth/login", {
+      const body = await withMinimum(() => api<{ user: unknown }>("/api/auth/login", {
         method: "POST",
         body: JSON.stringify({ email, password, portal: "operator" }),
-      });
+      }), 400);
       setUser("operator", body.user);
+      toast.success("Signed in. Opening the console.");
       router.replace("/overview");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign-in failed");
+      setBusy(false);
     }
   }
 
@@ -51,11 +58,16 @@ export default function SignInPage() {
     event.preventDefault();
     setError("");
     setInfo("");
+    setBusy(true);
     try {
-      await api("/api/auth/request-access", { method: "POST", body: JSON.stringify(form) });
+      await withMinimum(() => api("/api/auth/request-access", { method: "POST", body: JSON.stringify(form) }));
       setInfo("Request filed. A super admin decides it from Administration.");
+      toast.success("Request submitted. A super admin will decide it.");
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Request failed");
+      setError(errorText(err, "Request failed"));
+      toast.error(errorText(err, "The request could not be submitted."));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -63,16 +75,21 @@ export default function SignInPage() {
     event.preventDefault();
     setError("");
     setInfo("");
+    setBusy(true);
     try {
-      await api("/api/auth/activate", {
+      await withMinimum(() => api("/api/auth/activate", {
         method: "POST",
         body: JSON.stringify({ token: form.token, email: form.email, password: form.password }),
-      });
+      }));
       setInfo("Account activated. Sign in with that email.");
+      toast.success("Account activated. You can sign in now.");
       setTab("sign-in");
       setEmail(form.email);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Activation failed");
+      toast.error(errorText(err, "The account could not be activated."));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -124,7 +141,7 @@ export default function SignInPage() {
         )}
         {error && <div className="form-error">{error}</div>}
         {info && <div className="quiet" style={{ marginTop: 8 }}>{info}</div>}
-        <button className="btn primary" type="submit">{tab === "sign-in" ? "Sign in" : tab === "request" ? "Submit request" : "Activate"}</button>
+        <button className="btn primary" type="submit" disabled={busy} aria-busy={busy}>{busy ? (<><span className="spin" aria-hidden="true" />{tab === "sign-in" ? "Signing in…" : tab === "request" ? "Submitting…" : "Activating…"}</>) : tab === "sign-in" ? "Sign in" : tab === "request" ? "Submit request" : "Activate"}</button>
         <div className="signin-meta">
           <span><i className={`dot ${server === "connected" ? "ok" : "bad"}`} /> Server: {server === "connected" ? "local API" : server}</span>
           <span>This browser · pilot</span>
