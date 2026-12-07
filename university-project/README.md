@@ -252,3 +252,4 @@ frontend/app/c                 customer site (landing, register, log in, account
 ```
 
 The operator desk is a desktop layout: menu, a short ribbon, the case pages, and a details pane that opens on the selected row. The customer site is responsive and works on a phone. A bank supervisor only sees their own bank; that limit is enforced on the server.
+.
