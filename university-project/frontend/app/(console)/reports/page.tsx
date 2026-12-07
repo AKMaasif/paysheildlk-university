@@ -5,6 +5,7 @@ import Link from "next/link";
 import { DataTable, Note, PageHeader } from "@/components/ui";
 import { matchesQuery, useShell } from "@/components/Shell";
 import { api, downloadAuthed } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 import { colombo, lkr, statusLabel } from "@/lib/format";
 
 type ReportRow = { id: string; case_id: string; title: string; created_at: string; bank: string; status: string; amount_lkr: number };
@@ -27,7 +28,7 @@ export default function ReportsPage() {
       title: row.title,
       subtitle: row.case_id,
       sections: [
-        { label: "Downloads", value: <span><button className="btn" onClick={() => downloadAuthed(`/api/reports/${row.id}/markdown`, `${row.case_id}.md`)}>Markdown</button> <button className="btn" onClick={() => downloadAuthed(`/api/reports/${row.id}/pdf`, `${row.case_id}.pdf`)}>PDF</button></span> },
+        { label: "Downloads", value: <span><ActionButton className="btn" busyLabel="Preparing…" onAction={async () => { await downloadAuthed(`/api/reports/${row.id}/markdown`, `${row.case_id}.md`); return `Report ${row.case_id}.md downloaded.`; }} failure="The report could not be downloaded.">Markdown</ActionButton> <ActionButton className="btn" busyLabel="Preparing the PDF…" onAction={async () => { await downloadAuthed(`/api/reports/${row.id}/pdf`, `${row.case_id}.pdf`); return `Report ${row.case_id}.pdf downloaded.`; }} failure="The report could not be downloaded.">PDF</ActionButton></span> },
         { label: "Case", value: <Link href={`/cases/${row.case_id}`}>{row.case_id}</Link> },
         { label: "Preview", value: <pre className="pre">{full.markdown.slice(0, 900)}</pre> },
       ],
