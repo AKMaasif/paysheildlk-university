@@ -27,6 +27,7 @@ def boot(directory: str | None = None) -> str:
             "JWT_SECRET": "evaluation-only-secret-not-for-production",
             "STEP_DELAY_MS": "0",
             "FACE_ENGINE": "legacy",
+            "VERIFY_QUESTIONS": "true",
             "DEMO_ASSIST": "true",
             "REALERT_SECONDS": "180",
             "ESCALATE_SECONDS": "600",
