@@ -37,11 +37,32 @@ def _liveness_prompt(case_id: str, retake: bool = False, hints: list | None = No
     if face.mode() == "dlib":
         ch = face.issue_challenge(case_id)
         prompt = {"type": "liveness", "challenge": "Look at the camera and follow the instructions.", "face": ch}
+    prompt["steps"] = 2 if _questions_on() else 1
     if retake:
         prompt["retake"] = True
     if hints:
         prompt["hints"] = list(hints)[:4]
     return prompt
+
+
+def _questions_on() -> bool:
+    from app.runtime import runtime
+
+    return bool(runtime.settings and runtime.settings.verify_questions)
+
+
+def _pass_on_face(case_id: str, detail: str, extra: dict | None = None) -> dict:
+    """The face scan alone settles it (security questions are switched off): re-check and release, as after a question pass."""
+    set_case_fields(case_id, verification_passed=True, verification_detail=detail, pending_prompt=None)
+    return {
+        "verification_passed": True,
+        "verification_detail": detail,
+        "step": "passed",
+        "customer_decision": "yes",
+        "timed_out": False,
+        **(extra or {}),
+        **_send(case_id, "verify_wait", "release", {"verified": True}),
+    }
 
 
 def verification_prep(state: CaseState) -> dict:
@@ -61,7 +82,7 @@ def verification_prep(state: CaseState) -> dict:
 
     templates = face.load_templates(sealed) if (sealed and face.mode() == "dlib") else None
     has_face = bool(templates and templates.get("embeddings")) or face.mode() != "dlib"
-    if not has_face:
+    if not has_face and _questions_on():
         # Nobody can be matched against a face that was never enrolled (for example an account that has not been
         # through registration). The scan is skipped, not passed: the full four rounds of security questions decide.
         prompt = _round_prompt(state["customer_id"], 1)
@@ -130,6 +151,8 @@ def verify_wait(state: CaseState) -> dict:
             set_case_fields(case_id, liveness_strikes=strikes, status="waiting_liveness", pending_prompt={"type": "liveness", "retake": True}, **_fresh_clock())
             emit(case_id, agent="verification", state="waiting_for_customer", message="Selfie did not look live. One retake is allowed.")
             return {"step": "liveness", "liveness_strikes": strikes, "customer_decision": "yes", "timed_out": False}
+        if not _questions_on():
+            return _pass_on_face(case_id, "Live selfie accepted.", {"liveness_strikes": strikes})
         prompt = _round_prompt(state["customer_id"], 1)
         set_case_fields(case_id, status="waiting_verification", liveness_strikes=strikes, knowledge_round=1, pending_prompt=prompt["public"], **_fresh_clock())
         return {"step": "knowledge", "knowledge_round": 1, "liveness_strikes": strikes, "customer_decision": "yes", "timed_out": False, "_stored": prompt["asked"], "asked_before": list(prompt["asked"])}
@@ -206,6 +229,12 @@ def _face_step(state: CaseState, payload: dict) -> dict:
     set_case_fields(case_id, face_score=result.score, face_verdict=result.verdict)
     base = {"customer_decision": "yes", "timed_out": False, "face_verdict": result.verdict, **carry}
     nxt = decision["next"]
+    if nxt == "questions" and not _questions_on():
+        emit(case_id, agent="verification", state="done", message="Face matched. Security questions are switched off, so the payment goes to the last check before release.")
+        out = _pass_on_face(case_id, f"Live face scan matched the face on file (similarity {result.score:g}/100).", {**base, "face_score": result.score or 0.0})
+        if result.embedding and (result.score or 0) >= face.REFRESH_SCORE and result.verdict == "match":
+            out["face_embedding"] = result.embedding
+        return out
     if nxt == "questions":
         prompt = _round_prompt(customer_id, 1)
         set_case_fields(case_id, status="waiting_verification", knowledge_round=1, pending_prompt=prompt["public"], liveness_strikes=carry.get("liveness_strikes", state.get("liveness_strikes") or 0), **_fresh_clock())
