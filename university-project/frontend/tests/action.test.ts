@@ -30,7 +30,7 @@ test("error text uses the message, then a string, then the fallback", () => {
 
 test("what a customer is told after each step", () => {
   assert.match(action.customerOutcome("closed_released", "face").text, /released/);
-  assert.match(action.customerOutcome("waiting_liveness", "answer-yes").text, /face scan/);
+  assert.match(action.customerOutcome("waiting_liveness", "answer-yes").text, /confirm it is you/);
   assert.match(action.customerOutcome("waiting_liveness", "face").text, /again/);
   assert.match(action.customerOutcome("closed_blocked", "answer-no").text, /blocked/);
   assert.match(action.customerOutcome("escalated", "face").text, /bank officer/);
