@@ -17,6 +17,11 @@ def response(state: CaseState) -> dict:
     reason = state.get("verification_detail") or state.get("policy_reason") or "Customer did not accept the payment."
     if state.get("customer_decision") == "no":
         reason = "Customer said they did not make this payment."
+        from app.agents.nodes.identity_flow import record
+
+        # "This wasn't me": blocked at once, further payments frozen (account lock below), and the analyst's record says so.
+        record(case_id, state["customer_id"], "customer", "BLOCKED", "Customer denied making this payment: blocked at once, account locked, SIM freeze requested.")
+        set_case_fields(case_id, identity_outcome="BLOCKED")
     emit(case_id, agent="response", state="thinking", message="Blocking the transfer and recording a SIM freeze request (simulated: no operator is contacted).")
     _tool(
         case_id,
