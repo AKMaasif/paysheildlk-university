@@ -370,6 +370,51 @@ def test_a_likely_match_gets_only_two_question_rounds_and_does_not_refresh():
         assert len(face.load_templates(session.get(User, "cus_nimal").face_ref)["embeddings"]) == before
 
 
+def test_the_default_has_no_security_questions(monkeypatch):
+    from app.config import Settings
+
+    monkeypatch.delenv("VERIFY_QUESTIONS", raising=False)
+    assert Settings.from_env().verify_questions is False
+    monkeypatch.setenv("VERIFY_QUESTIONS", "true")
+    assert Settings.from_env().verify_questions is True
+
+
+def test_with_questions_off_a_matching_face_releases_the_money(monkeypatch):
+    monkeypatch.setattr(runtime.settings, "verify_questions", False)
+    _customer_with_face()
+    case_id = _to_selfie()
+    assert _submit(case_id, near(ENROLLED, 0.25))
+    status, tx, verdict, score, prompt = _status(case_id)
+    assert (status, tx) == ("closed_released", "released") and verdict == "match"
+
+
+def test_with_questions_off_a_different_face_still_never_releases(monkeypatch):
+    monkeypatch.setattr(runtime.settings, "verify_questions", False)
+    _customer_with_face()
+    case_id = _to_selfie()
+    _submit(case_id, vec(999))
+    assert _status(case_id)[1] != "released"
+
+
+def test_with_questions_off_a_likely_match_gets_another_scan_not_a_release(monkeypatch):
+    monkeypatch.setattr(runtime.settings, "verify_questions", False)
+    _customer_with_face()
+    case_id = _to_selfie()
+    _submit(case_id, near(ENROLLED, 0.52))
+    status, tx, verdict, score, prompt = _status(case_id)
+    assert verdict == "likely" and tx == "held" and status == "waiting_liveness"
+    assert prompt.get("type") == "liveness"
+
+
+def test_with_questions_off_no_face_on_file_goes_to_a_person_not_a_release(monkeypatch):
+    monkeypatch.setattr(runtime.settings, "verify_questions", False)
+    case_id = _to_selfie("cus_kumari")  # no face stored for this customer
+    status, prompt = _prompt(case_id)
+    assert status == "waiting_liveness"  # the scan is still asked for
+    _submit(case_id, ENROLLED)
+    assert _status(case_id)[:2] == ("escalated", "held")
+
+
 def test_a_different_person_twice_is_blocked():
     _customer_with_face()
     case_id = _to_selfie()
