@@ -176,7 +176,7 @@ def _customer_steps(case: Case) -> list[str]:
             "The transfer is blocked.",
             f"We recorded a SIM freeze request, reference {freeze}. Your mobile operator has not been told, so call them to freeze the SIM.",
             "Transfers, new payees, password resets, and port-out stay locked until your bank's fraud desk clears them.",
-            "Call your bank on the number printed on your card. Do not use a number from a text message.",
+            f"Please contact customer care on {runtime.settings.customer_care_phone} ({runtime.settings.customer_care_hours.lower()}). Do not use a number from a text message.",
             "This app stays on the phone you registered. It is not tied to the SIM.",
         ]
     if case.status == "closed_released":
@@ -195,7 +195,7 @@ def _customer_steps(case: Case) -> list[str]:
             "We did not get an answer in time.",
             "The payment is still held.",
             "A person on the fraud desk has the case.",
-            "You can still call your bank on the number printed on your card.",
+            f"Please contact customer care on {runtime.settings.customer_care_phone} ({runtime.settings.customer_care_hours.lower()}).",
         ]
     return []
 
