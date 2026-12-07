@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Note, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 
 type Status = {
   chain_ok: boolean;
@@ -25,10 +26,13 @@ export default function SecurityPage() {
   }
   useEffect(() => { load(); }, []);
 
-  async function verify() {
+  async function verify(): Promise<string> {
     const body = await api<{ ok: boolean; checked: number }>("/api/audit/verify", { method: "POST" });
-    setNote(body.ok ? `Chain intact. ${body.checked} entries checked.` : "The chain is broken.");
+    const text = body.ok ? `Chain intact. ${body.checked} entries checked.` : "The chain is broken.";
+    setNote(text);
     load();
+    if (!body.ok) throw new Error(text);
+    return text;
   }
 
   const districts = Object.keys(data?.emergency.active || {});
@@ -45,7 +49,7 @@ export default function SecurityPage() {
           <p>PII at rest: {data?.encryption}. Passwords and answers: {data?.passwords}, per-answer salt.</p>
           <p>Access tokens last {data?.jwt_access_minutes} minutes. SMS driver: {data?.sms}. Email driver: {data?.email}.</p>
           <p className="quiet">{data?.last_rotation}</p>
-          <button className="btn primary" onClick={verify}>Verify chain</button>
+          <ActionButton className="btn primary" onAction={verify} busyLabel="Checking every entry…" minMs={900}>Verify chain</ActionButton>
         </section>
         <section className="card">
           <h2>What never leaves the desk</h2>
