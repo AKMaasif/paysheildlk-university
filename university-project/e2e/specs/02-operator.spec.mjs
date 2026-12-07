@@ -102,6 +102,49 @@ test("an analyst runs a scenario, watches it live, and finds the case file", asy
   await context.close();
 });
 
+test("the demo buttons show a spinner, then a message, and the reset asks to be pressed twice", async () => {
+  const { context, page } = await session("fraud_analyst");
+  await page.goto(`${WEB}/demo`);
+  await page.getByRole("button", { name: "Trigger case" }).waitFor({ timeout: 20000 });
+  await page.getByRole("button", { name: "Trigger case" }).click();
+  await page.getByRole("button", { name: /starting the case/i }).waitFor({ timeout: 5000 }); // the spinner state
+  await page.getByText(/demo triggered for/i).waitFor({ timeout: 20000 }); // the success message
+  const reset = page.getByRole("button", { name: "Reset demo state" });
+  await reset.click();
+  await page.getByRole("button", { name: /click again to remove the demo cases/i }).waitFor({ timeout: 3000 }); // asks first
+  assert.equal(await page.getByText(/demo state reset/i).count(), 0, "nothing is reset by the first press");
+  await page.getByRole("button", { name: /click again to remove the demo cases/i }).click();
+  await page.getByText(/demo state reset/i).waitFor({ timeout: 20000 });
+  await context.close();
+});
+
+test("the Remove customer button deletes a customer that was added, and only after a second press", async () => {
+  const questions = (await call(token, "GET", "/api/questions")).json.questions.slice(0, 6).map((q, i) => ({ code: q.code, answer: `answer-${i}` }));
+  const made = await call(token, "POST", "/api/enrol", { full_name: "Remove Me Please", phone: "+94771119999", email: "remove.me@example.lk", nic: "199512345678", account_number: "9100009999", district: "Colombo", branch: "Kollupitiya", balance_lkr: 1000, answers: questions });
+  assert.equal(made.status, 200, JSON.stringify(made.json));
+  const list = (await call(token, "GET", "/api/demo/customers")).json.customers;
+  const mine = list.find((c) => c.full_name === "Remove Me Please");
+  assert.ok(mine, "the added customer is listed");
+  const { context, page } = await session("fraud_analyst");
+  await page.goto(`${WEB}/demo`);
+  await page.locator("select").first().waitFor({ timeout: 20000 });
+  await page.selectOption("select", mine.id);
+  const remove = page.getByRole("button", { name: "Remove this customer" });
+  await remove.waitFor({ timeout: 20000 });
+  await remove.click();
+  await page.getByRole("button", { name: /click again to delete this customer for good/i }).waitFor({ timeout: 3000 });
+  assert.ok((await call(token, "GET", "/api/demo/customers")).json.customers.some((c) => c.id === mine.id), "the first press deletes nothing");
+  await page.getByRole("button", { name: /click again to delete this customer for good/i }).click();
+  await page.getByText(/was removed from the database/i).waitFor({ timeout: 20000 });
+  assert.equal((await call(token, "GET", "/api/demo/customers")).json.customers.some((c) => c.id === mine.id), false, "the customer is gone");
+  // One of the ten fictional customers has no such button.
+  await page.selectOption("select", "cus_nimal");
+  await page.getByText("Customer registration details").waitFor();
+  await page.waitForTimeout(1500);
+  assert.equal(await page.getByRole("button", { name: "Remove this customer" }).count(), 0);
+  await context.close();
+});
+
 test("a supervisor blocks a held payment from the holds page and the ledger agrees", async () => {
   const caseId = await trigger(token, "cus_dilani", "sim_swap_transfer");
   let held;
@@ -117,6 +160,7 @@ test("a supervisor blocks a held payment from the holds page and the ledger agre
   await row.first().click();
   await page.getByLabel("Reason").fill("Customer could not be reached and the payee is new");
   await page.getByRole("button", { name: "Block", exact: true }).click();
+  await page.getByRole("button", { name: /click again to block/i }).click(); // money actions ask for a second press
   for (let i = 0; i < 30; i++) {
     const now = (await call(token, "GET", `/api/cases/${caseId}`)).json;
     if (now.transaction?.status === "blocked") return context.close();
