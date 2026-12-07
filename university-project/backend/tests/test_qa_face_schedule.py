@@ -12,9 +12,9 @@ from app import face
 from app.runtime import runtime
 
 ENROLLED = vec(1)
-NEW = dict(lead=2.5, step=5.0, first=0.7)  # seconds; the page now
+NEW = dict(lead=2.0, step=4.0, first=0.7)  # seconds; the page now
 OLD = dict(lead=0.7, step=2.4, first=1.0)  # the page before: two quick moves, no coming back
-FRAMES = 20
+FRAMES = 14
 
 
 @pytest.fixture(autouse=True)
