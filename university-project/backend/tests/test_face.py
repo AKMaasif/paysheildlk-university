@@ -3,7 +3,7 @@ import json
 import time
 
 import pytest
-from face_fakes import FakeEngine, burst, frame, near, turn_left_then_open, vec
+from face_fakes import FakeEngine, burst, frame, near, perform, turn_left_then_open, vec
 from fastapi.testclient import TestClient
 from helpers import PASSWORD, correct_answers, record
 
@@ -191,7 +191,8 @@ def test_too_short_or_too_few_frames_are_refused():
 
 def test_challenge_tokens_are_signed_bound_short_lived_and_single_use(monkeypatch):
     ch = _challenge("case-1")
-    assert len(ch["steps"]) == 2 and ch["steps"][0] != ch["steps"][1] and ch["instructions"]
+    assert 3 <= len(ch["steps"]) <= 4 and ch["pattern"] in {"P1", "P2", "P3", "P4"} and len(ch["instructions"]) == len(ch["steps"])
+    assert ch["total_ms"] <= 15000 and all(s["end_ms"] - s["start_ms"] <= 4000 for s in ch["timeline"])
     assert face.redeem_challenge(ch["token"], "case-1") == ch["steps"]
     with pytest.raises(face.ChallengeError, match="already used"):
         face.redeem_challenge(ch["token"], "case-1")
@@ -240,7 +241,7 @@ def test_templates_are_stored_encrypted_and_hold_several_faces():
     sealed = _enrol_sealed()
     assert sealed.startswith("gcm2$")
     data = face.load_templates(sealed)
-    assert data["version"] == face.MODEL_VERSION and 3 <= len(data["embeddings"]) <= face.MAX_TEMPLATES and 1 <= len(data["images"]) <= face.MAX_IMAGES
+    assert data["version"] == face.MODEL_VERSION and 3 <= len(data["embeddings"]) <= face.MAX_TEMPLATES and data["images"] == []  # embeddings only, never a photo
 
 
 def test_refresh_adds_a_template_but_never_replaces_the_first_three():
@@ -298,6 +299,8 @@ def _forced_for(case_id, steps):
 
 def _act(emb, steps, n=12, **kw):
     """A burst in which the person does what the steps ask, in order."""
+    if face.is_pattern(steps):
+        return perform(emb, steps, **kw)
     yaws, mouths = [0.0] * n, [0.05] * n
     half = n // 2
     for idx, step in enumerate(steps):
@@ -326,7 +329,7 @@ def test_the_selfie_step_carries_a_signed_challenge():
     _customer_with_face()
     case_id = _to_selfie()
     status, prompt = _prompt(case_id)
-    assert status == "waiting_liveness" and len(prompt["face"]["steps"]) == 2 and prompt["face"]["token"]
+    assert status == "waiting_liveness" and 3 <= len(prompt["face"]["steps"]) <= 4 and prompt["face"]["token"] and prompt["face"]["timeline"]
 
 
 def test_a_matching_face_goes_on_to_the_questions_and_the_questions_release_the_money():
@@ -505,7 +508,7 @@ def _mint(client):
 def test_registration_stores_the_scan_encrypted_and_never_returns_it():
     with TestClient(app) as client:
         info = client.get("/api/customer/register/challenge").json()
-        assert info["mode"] == "dlib" and len(info["steps"]) == 2
+        assert info["mode"] == "dlib" and info["steps"] == ["front", "left", "right"]  # enrolment: front, left, right
         steps, token = _mint(client)
         frames, offsets = _act(ENROLLED, steps, n=12)
         r = record("cus_nimal")
