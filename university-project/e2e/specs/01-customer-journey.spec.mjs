@@ -147,6 +147,11 @@ test("a payment held after a SIM swap: the customer says it was not them, it is 
   assert.equal(status.json.case.status.startsWith("closed"), true, status.json.case.status);
   assert.match(JSON.stringify(status.json), /block/i);
   await page.getByRole("button", { name: /download your receipt/i }).waitFor({ timeout: 30000 });
+  // Emergency help: a blocked payment shows the customer care number, as a tappable link.
+  await page.getByText(/please contact customer care/i).first().waitFor({ timeout: 10000 });
+  const care = page.locator("a.cs-care-phone");
+  assert.equal((await care.innerText()).replace(/\s/g, ""), "+94115550199");
+  assert.equal(await care.getAttribute("href"), "tel:+94115550199");
   await context.close();
 });
 
@@ -211,7 +216,12 @@ test("a reload keeps the customer signed in, and signing out clears the cookies 
   assert.ok((await context.cookies()).some((c) => c.name === "ps_customer_at"));
   await page.getByRole("button", { name: /log out|sign out/i }).first().click();
   await page.waitForURL(/\/c(\/login)?$/);
-  assert.ok(!(await context.cookies()).some((c) => c.name === "ps_customer_at" && c.value), "the cookie is gone");
+  let cleared = false;
+  for (let i = 0; i < 20 && !cleared; i++) {
+    cleared = !(await context.cookies()).some((c) => c.name === "ps_customer_at" && c.value);
+    if (!cleared) await page.waitForTimeout(250); // the page can change before the sign-out answer arrives
+  }
+  assert.ok(cleared, "the cookie is gone");
   await page.goto(`${WEB}/c/home`);
   await page.waitForURL("**/c/login");
   await context.close();
