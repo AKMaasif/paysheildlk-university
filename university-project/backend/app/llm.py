@@ -22,6 +22,9 @@ class LLMResult:
     latency_ms: int
     fell_back: bool = False
     fallback_from: str | None = None
+    # Token counts as the provider reports them (OpenAI-style "usage"); None when it does not, or for the mock.
+    input_tokens: int | None = None
+    output_tokens: int | None = None
 
 
 class HttpxTransport:
@@ -103,6 +106,7 @@ class LLMRouter:
         xai_base_url: str = "https://api.x.ai/v1",
         xai_model: str = "grok-4.20-0309-non-reasoning",
         transport=None,
+        temperature: float = 0.2,
     ):
         self.meta_api_key = meta_api_key
         self.meta_base_url = meta_base_url.rstrip("/")
@@ -111,6 +115,7 @@ class LLMRouter:
         self.xai_base_url = xai_base_url.rstrip("/")
         self.xai_model = xai_model
         self.transport = transport or HttpxTransport()
+        self.temperature = temperature  # the app uses 0.2; the benchmark sets 0 for repeatable runs
 
     def _providers(self) -> list[str]:
         """The configured providers in the order they are tried."""
@@ -168,7 +173,7 @@ class LLMRouter:
                 {"role": "user", "content": user},
             ],
             "max_tokens": 4096,
-            "temperature": 0.2,
+            "temperature": self.temperature,
         }
         data = self.transport.post_json(url, headers, body, timeout=timeout)
         choices = data.get("choices") or []
@@ -187,11 +192,14 @@ class LLMRouter:
         text = str(content).strip()
         if not text:
             raise LLMError(provider, "empty content")
+        usage = data.get("usage") or {}
         return LLMResult(
             text=text,
             provider=provider,
             model=model,
             latency_ms=int((time.perf_counter() - started) * 1000),
+            input_tokens=usage.get("prompt_tokens") if isinstance(usage, dict) else None,
+            output_tokens=usage.get("completion_tokens") if isinstance(usage, dict) else None,
         )
 
     def _meta(self, system: str, user: str) -> LLMResult:
