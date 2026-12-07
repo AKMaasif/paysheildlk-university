@@ -118,6 +118,11 @@ class User(Base):
     password_changed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     face_ref: Mapped[str | None] = mapped_column(Text, nullable=True)
     face_hash: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    # The identity check before a payment is released: what was enrolled and when. No raw photo is ever stored.
+    biometric_type: Mapped[str | None] = mapped_column(String(20), nullable=True)  # face_id | fingerprint | biometric | none
+    face_enrolled: Mapped[bool] = mapped_column(Boolean, default=False)
+    enrolled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    passcode_confirmed: Mapped[bool] = mapped_column(Boolean, default=False)  # the device verified the user (screen lock set)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
@@ -202,6 +207,55 @@ class Case(Base):
     bank: Mapped[str | None] = mapped_column(String(80), nullable=True)
     province: Mapped[str | None] = mapped_column(String(80), nullable=True)
     district: Mapped[str | None] = mapped_column(String(80), nullable=True)
+    identity_flag: Mapped[str | None] = mapped_column(String(20), nullable=True)  # HIGH_RISK after a second spoof attempt
+    identity_outcome: Mapped[str | None] = mapped_column(String(30), nullable=True)  # RELEASED | RELEASED_VIA_FALLBACK | HELD_FOR_ANALYST | BLOCKED
+
+
+class Passkey(Base):
+    """A WebAuthn credential made by the customer's phone (Face ID, fingerprint or the device passcode). Only the public key
+    is stored; the private key never leaves the phone's secure hardware."""
+
+    __tablename__ = "passkeys"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(40), index=True)
+    credential_id: Mapped[str] = mapped_column(String(400), unique=True, index=True)  # base64url
+    public_key: Mapped[str] = mapped_column(Text)  # base64url COSE key
+    sign_count: Mapped[int] = mapped_column(Integer, default=0)
+    rp_id: Mapped[str] = mapped_column(String(200))
+    platform: Mapped[str | None] = mapped_column(String(20), nullable=True)  # ios | android | other
+    biometric_type: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    user_verified: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+    last_used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+
+class IdentityCheck(Base):
+    """One attempt of the identity check before a payment is released, for the analyst. Scores and codes only; the
+    three small thumbnails of a failed step are encrypted and deleted after a few days."""
+
+    __tablename__ = "identity_checks"
+
+    id: Mapped[str] = mapped_column(String(40), primary_key=True)
+    case_id: Mapped[str] = mapped_column(String(40), index=True)
+    customer_id: Mapped[str] = mapped_column(String(40), index=True)
+    attempt: Mapped[int] = mapped_column(Integer, default=1)
+    kind: Mapped[str] = mapped_column(String(20))  # device | face | passcode
+    platform: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    biometric_type: Mapped[str | None] = mapped_column(String(20), nullable=True)
+    pattern: Mapped[str | None] = mapped_column(String(10), nullable=True)
+    steps: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    moves: Mapped[list | None] = mapped_column(JSON, nullable=True)  # each step: asked when, seen when, done or not
+    liveness_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    match_score: Mapped[float | None] = mapped_column(Float, nullable=True)
+    brightness: Mapped[float | None] = mapped_column(Float, nullable=True)
+    scores: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    flags: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    result: Mapped[str] = mapped_column(String(30))  # PASSED | RETRY | RELEASED | RELEASED_VIA_FALLBACK | HELD_FOR_ANALYST | BLOCKED | FAILED
+    reason: Mapped[str] = mapped_column(Text)  # one plain line
+    thumbnails: Mapped[str | None] = mapped_column(Text, nullable=True)  # encrypted
+    thumbnails_until: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
 
 
 class CaseEvent(Base):
