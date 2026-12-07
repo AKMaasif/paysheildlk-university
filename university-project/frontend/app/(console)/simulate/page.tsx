@@ -5,6 +5,8 @@ import Link from "next/link";
 import { Note, PageHeader } from "@/components/ui";
 import { useShell } from "@/components/Shell";
 import { api, getUser } from "@/lib/api";
+import { errorText, withMinimum } from "@/lib/action";
+import { useToast } from "@/components/Toaster";
 
 type Scenario = { id: string; group: string; title: string; expect: string };
 type Customer = { id: string; name: string; district: string };
@@ -23,6 +25,7 @@ const DISTRICTS = ["Ampara", "Anuradhapura", "Badulla", "Batticaloa", "Colombo",
 
 export default function SimulatePage() {
   const { refresh, setDetails } = useShell();
+  const toast = useToast();
   const [data, setData] = useState<Listing | null>(null);
   const [customer, setCustomer] = useState("cus_nimal");
   const [busy, setBusy] = useState("");
@@ -45,11 +48,14 @@ export default function SimulatePage() {
     setBusy(scenario.id);
     setError("");
     try {
-      setRan(await api<Ran>("/api/simulate/run", { method: "POST", body: JSON.stringify({ scenario: scenario.id, customer_id: customer }) }));
+      const started = await withMinimum(() => api<Ran>("/api/simulate/run", { method: "POST", body: JSON.stringify({ scenario: scenario.id, customer_id: customer }) }));
+      setRan(started);
+      toast.success(`Scenario started: ${scenario.title}. Case ${started.case_id} is running.`);
       load();
       refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "The scenario did not start");
+      toast.error(errorText(err, "The scenario did not start"));
     } finally {
       setBusy("");
     }
@@ -58,12 +64,14 @@ export default function SimulatePage() {
   async function clear() {
     setBusy("clear");
     try {
-      await api("/api/simulate/clear", { method: "POST" });
+      await withMinimum(() => api("/api/simulate/clear", { method: "POST" }));
       setRan(null);
+      toast.success("Drills cleared. Normal operation is back.");
       load();
       refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not clear the drills");
+      toast.error(errorText(err, "Could not clear the drills"));
     } finally {
       setBusy("");
     }
@@ -73,11 +81,13 @@ export default function SimulatePage() {
     setBusy("district");
     setError("");
     try {
-      await api("/api/emergency", { method: "POST", body: JSON.stringify({ district, on, reason }) });
+      await withMinimum(() => api("/api/emergency", { method: "POST", body: JSON.stringify({ district, on, reason }) }));
+      toast.success(on ? `Emergency mode is on for ${district}.` : `Emergency mode is off for ${district}.`);
       load();
       refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "The switch did not change");
+      toast.error(errorText(err, "The switch did not change"));
     } finally {
       setBusy("");
     }
@@ -99,7 +109,7 @@ export default function SimulatePage() {
         <div className="card" style={{ marginBottom: 12, borderColor: "var(--amber-line)", background: "var(--amber-bg)" }}>
           <div className="panel-head">
             <h2>Active now</h2>
-            <button className="btn" disabled={!canWrite || busy === "clear"} onClick={clear}>Clear drills</button>
+            <button className="btn" disabled={!canWrite || busy === "clear"} onClick={clear}>{busy === "clear" ? <><span className="spin" aria-hidden="true" />Clearing…</> : "Clear drills"}</button>
           </div>
           <ul className="brief">
             {faults.map(([name, item]) => <li key={name}><strong>{name}</strong>: {item.meaning}{item.detail && item.detail !== "on" ? ` (${item.detail})` : ""}</li>)}
@@ -133,7 +143,7 @@ export default function SimulatePage() {
               <div key={item.id} className="card scenario">
                 <h3>{item.title}</h3>
                 <p className="fine" style={{ margin: "4px 0 10px" }}><strong>Expect:</strong> {item.expect}</p>
-                <button className="btn primary" disabled={!canWrite || !!busy} onClick={() => run(item)}>{busy === item.id ? "Starting…" : "Run"}</button>
+                <button className="btn primary" disabled={!canWrite || !!busy} onClick={() => run(item)}>{busy === item.id ? <><span className="spin" aria-hidden="true" />Starting…</> : "Run"}</button>
               </div>
             ))}
           </div>
@@ -148,7 +158,7 @@ export default function SimulatePage() {
             <select value={district} onChange={(event) => setDistrict(event.target.value)}>{DISTRICTS.map((name) => <option key={name}>{name}</option>)}</select>
           </label>
           <label className="field" style={{ minWidth: 240 }}><span>Reason</span><input value={reason} onChange={(event) => setReason(event.target.value)} /></label>
-          <button className="btn primary" disabled={!canWrite || busy === "district" || reason.trim().length < 4} onClick={() => switchDistrict(true)}>Switch on</button>
+          <button className="btn primary" disabled={!canWrite || busy === "district" || reason.trim().length < 4} onClick={() => switchDistrict(true)}>{busy === "district" ? <><span className="spin" aria-hidden="true" />Working…</> : "Switch on"}</button>
           <button className="btn" disabled={!canWrite || busy === "district"} onClick={() => switchDistrict(false)}>Switch off</button>
         </div>
       </div>
