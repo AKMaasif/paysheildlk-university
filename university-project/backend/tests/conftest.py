@@ -1,6 +1,11 @@
+import os
+
 import pytest
 
 from app.runtime import init_runtime, runtime
+
+# The shipped default has no security questions; the existing suite keeps exercising the question flow, and new tests switch it off.
+os.environ.setdefault("VERIFY_QUESTIONS", "true")
 
 
 @pytest.fixture
