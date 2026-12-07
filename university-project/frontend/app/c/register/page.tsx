@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AuthSide } from "@/components/AuthSide";
 import { FaceCapture, type Capture, type Challenge } from "@/components/FaceCapture";
+import { useToast } from "@/components/Toaster";
 import { AuthenticatorStep, type Session } from "@/components/AuthenticatorStep";
 import { api, setUser } from "@/lib/api";
 
@@ -26,6 +27,7 @@ export default function Register() {
   const [hints, setHints] = useState<string[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
   const [pendingToken, setPendingToken] = useState("");
   const [username, setUsername] = useState("");
   const [madeUsername, setMadeUsername] = useState("");
@@ -103,6 +105,7 @@ export default function Register() {
 
   function finish(session: Session) {
     setUser("customer", session.user);
+    toast.success("You are registered. Welcome to PayShield.lk.");
     router.replace("/c/home");
   }
 
