@@ -36,8 +36,8 @@ export function customerOutcome(status: string | undefined, after: "answer-yes" 
       return { kind: "success", text: after === "answer-no" ? "Thank you. The payment was blocked and your account is being protected." : "The payment was blocked to keep your money safe." };
     case "waiting_liveness":
       return after === "answer-yes"
-        ? { kind: "info", text: "Thank you. Now confirm it is you with a quick face scan." }
-        : { kind: "info", text: "We could not confirm it yet. Please scan your face again." };
+        ? { kind: "info", text: "Thank you. Now confirm it is you on this phone." }
+        : { kind: "info", text: "We could not confirm it yet. Please try again." };
     case "waiting_verification":
       return { kind: "info", text: after === "face" ? "Face confirmed. Now answer the security questions." : "Not quite. Please try the next set of questions." };
     case "escalated":
