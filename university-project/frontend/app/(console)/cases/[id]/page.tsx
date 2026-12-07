@@ -6,6 +6,7 @@ import { Note, PageHeader } from "@/components/ui";
 import { useShell, type LiveEvent } from "@/components/Shell";
 import { api, downloadAuthed } from "@/lib/api";
 import { ActionButton } from "@/components/ActionButton";
+import { IdentityChecks } from "@/components/IdentityChecks";
 import { colombo, humanizeResult, lkr, statusLabel } from "@/lib/format";
 
 type Detail = {
@@ -94,6 +95,7 @@ export default function CaseDetailPage() {
           <p className="fine">{data.customer.bank} · {data.customer.account_number} · {data.customer.district}. Account limited: {data.customer.restricted ? "yes" : "no"}. Freeze: {item.sim_freeze_ref || "not requested"}.</p>
         </div>
       </div>
+      <IdentityChecks caseId={item.id} refreshKey={refreshKey} />
       <h2 style={{ fontSize: 16 }}>Timeline</h2>
       <div className="timeline">
         {data.events.map((event) => (
