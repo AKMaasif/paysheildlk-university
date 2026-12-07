@@ -24,6 +24,7 @@ LIMITS: dict[str, tuple[int, int]] = {
     # Step-up submissions per case. The graph itself stops after four rounds or two fake selfies.
     "verify": (12, 10 * 60),
     "liveness": (8, 10 * 60),
+    "passkey": (30, 10 * 60),  # passkey options and answers, per customer or case
     "refresh": (60, 15 * 60),
     # Registration: tries per client address, and failed matches per account number.
     "register_ip": (12, 15 * 60),
