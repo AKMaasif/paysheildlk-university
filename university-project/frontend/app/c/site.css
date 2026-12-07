@@ -365,3 +365,12 @@
 @keyframes cs-nudge-right { 0%, 100% { transform: translateY(-50%) translateX(0); } 50% { transform: translateY(-50%) translateX(10px); } }
 @keyframes cs-pulse { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .cs-camera .cs-cue { animation: none !important; } }
+
+/* Emergency help: shown when a payment is blocked, handed to a person, or something failed on our side */
+.cs-care { margin: 14px 0 6px; padding: 14px 16px; border-radius: 14px; background: #fff4dd; border: 1.5px solid #e6b24a; color: #3a2a05; }
+.cs-care-title { font-weight: 700; font-size: 15px; letter-spacing: 0.02em; text-transform: uppercase; color: #8a5a00; margin-bottom: 4px; }
+.cs-care-phone { display: inline-block; font-size: 28px; font-weight: 700; color: #0b2e33; text-decoration: none; letter-spacing: 0.01em; }
+.cs-care-phone:hover, .cs-care-phone:focus { text-decoration: underline; }
+.cs-care-hours { font-size: 14px; color: #5b4a22; margin-top: 2px; }
+.cs-care-line { margin-top: 8px; font-size: 15px; }
+.cs-care-line a { font-weight: 700; color: inherit; }
