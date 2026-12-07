@@ -45,6 +45,16 @@ class CaseState(TypedDict, total=False):
     face_score: float
     face_verdict: str
     escalation_reason: str
+    # the identity check before release (app/agents/nodes/identity_flow.py)
+    identity_attempts: int
+    spoof_strikes: int
+    spoof_seen: bool
+    passcode_failures: int
+    device_failures: int
+    device_ok: bool
+    last_pattern: str
+    hold_message: str
+    hold_analyst: str
     _stored: list
     asked_before: list
     # Signed handoffs, keyed "sender>receiver". See app/protocol.py.
