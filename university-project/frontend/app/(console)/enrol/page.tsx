@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Note, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
+import { errorText, withMinimum } from "@/lib/action";
+import { useToast } from "@/components/Toaster";
 
 type Question = { code: string; prompt: string };
 
@@ -12,6 +14,8 @@ export default function EnrolPage() {
   const [form, setForm] = useState({ full_name: "", phone: "", email: "", nic: "", account_number: "", district: "Colombo", branch: "", balance_lkr: "0" });
   const [added, setAdded] = useState("");
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const toast = useToast();
 
   useEffect(() => {
     api<{ questions: Question[] }>("/api/questions").then((body) => setBank(body.questions)).catch((err) => setError(err.message));
@@ -22,16 +26,21 @@ export default function EnrolPage() {
     setError("");
     setAdded("");
     const answers = Object.entries(picked).filter(([, value]) => value.trim()).map(([code, answer]) => ({ code, answer }));
+    setBusy(true);
     try {
-      await api("/api/enrol", {
+      await withMinimum(() => api("/api/enrol", {
         method: "POST",
         body: JSON.stringify({ ...form, balance_lkr: Number(form.balance_lkr || 0), answers }),
-      });
+      }));
       setAdded(`${form.full_name} is on the BankCylone record. They can now register at /c/register with these exact details.`);
+      toast.success(`${form.full_name} was added to the BankCylone record. They can now register on their phone.`);
       setForm({ full_name: "", phone: "", email: "", nic: "", account_number: "", district: "Colombo", branch: "", balance_lkr: "0" });
       setPicked({});
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Could not add the customer");
+      setError(errorText(err, "Could not add the customer"));
+      toast.error(errorText(err, "Could not add the customer"));
+    } finally {
+      setBusy(false);
     }
   }
 
@@ -62,7 +71,7 @@ export default function EnrolPage() {
             <input value={picked[item.code] || ""} onChange={(event) => setPicked({ ...picked, [item.code]: event.target.value })} />
           </label>
         ))}
-        <button className="btn primary" type="submit">Add to the BankCylone record</button>
+        <button className="btn primary" type="submit" disabled={busy} aria-busy={busy}>{busy ? (<><span className="spin" aria-hidden="true" />Adding the customer…</>) : "Add to the BankCylone record"}</button>
       </form>
     </>
   );
