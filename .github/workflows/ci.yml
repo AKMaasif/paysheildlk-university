@@ -17,7 +17,7 @@ defaults:
 jobs:
   backend:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60  # the full suite with coverage ran past the old 30 minute limit on a GitHub runner
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
