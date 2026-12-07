@@ -153,7 +153,7 @@ def register_challenge(request: Request):
         raise HTTPException(status_code=503, detail="Face scanning is not available right now. Please try again later.")
     if mode == "legacy":
         return {"mode": "legacy", "steps": [], "instructions": [], "token": ""}
-    return {"mode": "dlib", **face.issue_challenge("register")}
+    return {"mode": "dlib", **face.issue_challenge("register", pattern="P1")}  # enrolment: front, left, right
 
 
 @router.post("/api/customer/register")
@@ -231,6 +231,8 @@ def register(body: RegisterIn, request: Request):
         user.status = "active"
         user.totp_enrolled = False  # the authenticator is confirmed with a first code before the customer is signed in
         user.face_hash = face_hash
+        user.face_enrolled = mode != "legacy"
+        user.enrolled_at = utcnow()
         # The reference images and face templates are kept encrypted. They are never shown back and never sent to a model.
         user.face_ref = sealed
         session.add(
