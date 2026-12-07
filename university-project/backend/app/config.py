@@ -69,6 +69,9 @@ class Settings:
     mcp_tools: bool
     face_engine: str
     face_challenge: bool
+    verify_questions: bool
+    customer_care_phone: str
+    customer_care_hours: str
     telco_base_url: str
     telco_token: str
     checkpoint_path: str
@@ -140,6 +143,12 @@ class Settings:
             mcp_tools=_flag("MCP_TOOLS", "false"),
             face_engine=_get("FACE_ENGINE", "dlib").lower(),
             face_challenge=_flag("FACE_CHALLENGE", "true"),
+            # After a good face scan the customer is released straight away. Set VERIFY_QUESTIONS=true to add the rounds of security questions.
+            verify_questions=_flag("VERIFY_QUESTIONS", "false"),
+            # Shown to a customer when something goes wrong (a blocked payment, a case sent to a person, a failure on our side).
+            # The default is a made-up number for the demonstration. Set CUSTOMER_CARE_PHONE to the bank's real line.
+            customer_care_phone=_get("CUSTOMER_CARE_PHONE", "+94 11 555 0199"),
+            customer_care_hours=_get("CUSTOMER_CARE_HOURS", "Open 24 hours, every day"),
             telco_base_url=telco,
             telco_token=_get("TELCO_TOKEN"),
             checkpoint_path=_get("CHECKPOINT_PATH", "./data/checkpoints.sqlite"),
