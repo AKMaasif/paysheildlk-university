@@ -48,7 +48,7 @@ REFRESH_SCORE = 90.0  # only a very confident, fully completed verification may 
 MAX_TEMPLATES, MAX_IMAGES, FIXED_TEMPLATES = 6, 3, 3  # the first three embeddings never rotate out
 
 # ---- capture limits
-MAX_FRAMES, MIN_FRAMES = 20, 6
+MAX_FRAMES, MIN_FRAMES = 24, 6
 EMBED_MAX = 8  # the slow step is the face embedding, so only the frames that can be used get one
 MAX_FRAME_BYTES, MAX_TOTAL_BYTES = 450_000, 3_000_000
 MIN_SPAN_S, MAX_SPAN_S = 1.5, 20.0
@@ -306,15 +306,37 @@ def _key() -> bytes:
     return runtime.settings.hmac_key.encode()
 
 
-def issue_challenge(binding: str, rng: random.Random | None = None) -> dict:
-    """The same simple scan every time: look straight, turn to the left, then to the right. It is bound to a case (or
-    "register"), signed, short-lived and usable once, so a recording of an earlier scan cannot be replayed. The head
-    movements are still measured from the frames; the fixed order only makes it easy for a person to follow."""
-    steps = list(SCAN_STEPS) if challenge_required() else []
-    body = json.dumps({"s": steps, "b": binding, "t": int(time.time()), "n": os.urandom(6).hex()}, separators=(",", ":"))
+def issue_challenge(binding: str, rng: random.Random | None = None, previous: str | None = None, pattern: str | None = None) -> dict:
+    """A random pattern of head moves (app/identity_config.json), never the same as the customer's previous one, with the
+    exact time each instruction is shown. It is bound to a case (or "register"), signed, short-lived and usable once, so
+    a recording of an earlier scan cannot be replayed: a replay does not know which pattern comes next or when."""
+    from app import identity
+
+    steps: list[str] = []
+    name = None
+    if challenge_required():
+        if pattern:
+            name, steps = pattern, list(identity.config()["patterns"][pattern])
+        else:
+            name, steps = identity.choose_pattern(previous)
+    body = json.dumps({"s": steps, "p": name, "b": binding, "t": int(time.time()), "n": os.urandom(6).hex()}, separators=(",", ":"))
     packed = base64.urlsafe_b64encode(body.encode()).decode()
     sig = hmac.new(_key(), packed.encode(), hashlib.sha256).hexdigest()
-    return {"token": f"{packed}.{sig}", "steps": steps, "instructions": [STEPS[s] for s in steps], "expires_in": CHALLENGE_TTL_S}
+    timeline = identity.timeline(steps) if steps else []
+    cfg = identity.config()
+    return {
+        "token": f"{packed}.{sig}", "steps": steps, "pattern": name, "instructions": [identity.INSTRUCTIONS[s] for s in steps],
+        "timeline": timeline, "total_ms": identity.total_ms(steps) if steps else 0, "lead_ms": int(cfg["lead_ms"]),
+        "fps": cfg["frames_per_second"], "low_light": cfg["low_light_brightness"], "expires_in": CHALLENGE_TTL_S,
+    }
+
+
+def pattern_of(token: str | None) -> str | None:
+    """The pattern name in a challenge token, without checking or using it (to avoid repeating it next time)."""
+    try:
+        return json.loads(base64.urlsafe_b64decode((token or "").rsplit(".", 1)[0].encode())).get("p")
+    except Exception:
+        return None
 
 
 def redeem_challenge(token: str, binding: str) -> list[str]:
@@ -448,7 +470,26 @@ def _visibility_hints(cap: Capture) -> list[str]:
     return list(dict.fromkeys(hints)) or ["Look straight at the camera."]
 
 
+PATTERN_STEPS = {"front", "left", "right", "blink"}
+
+
+def is_pattern(steps: list[str]) -> bool:
+    return bool(steps) and set(steps) <= PATTERN_STEPS
+
+
+def check_pattern(cap: Capture, steps: list[str]) -> dict:
+    """The random-pattern liveness check (app/antispoof.py): reason codes, a score per check and the moves seen."""
+    from app import antispoof
+
+    a = antispoof.analyse(cap, steps)
+    span = cap.times[-1] - cap.times[0] if cap.times else 0
+    live = not a.flags or set(a.flags) <= {"FACE_UNCERTAIN"}
+    return {"live": live, "reasons": a.hints, "analysis": a, "challenge": {"steps": steps}, "frames_with_one_face": sum(1 for o in cap.obs if o.faces == 1), "span_s": round(span, 1)}
+
+
 def check_liveness(cap: Capture, steps: list[str]) -> dict:
+    if is_pattern(steps):
+        return check_pattern(cap, steps)
     reasons: list[str] = []
     span = cap.times[-1] - cap.times[0]
     if span < MIN_SPAN_S:
@@ -553,7 +594,14 @@ def enroll(frames, offsets_ms, token: str | None) -> dict:
     if not _visible(cap):
         return {"ok": False, "reason": "poor_quality", "hints": _visibility_hints(cap), "liveness": {}}
     live = check_liveness(cap, steps)
-    if not live["live"]:
+    if is_pattern(steps):
+        a = live.pop("analysis")
+        live["identity"] = a.public()
+        if a.flags:
+            spoof = bool(a.spoof)
+            hints = a.hints or ["Follow each arrow as it appears, with your whole face in view."]
+            return {"ok": False, "reason": "not_live" if spoof else "poor_quality", "hints": hints, "liveness": live, "flags": a.flags}
+    elif not live["live"]:
         return {"ok": False, "reason": "not_live", "hints": live["reasons"], "liveness": live}
     good = sorted([(o, j) for o, j in zip(cap.obs, cap.jpegs, strict=False) if _identity_grade(o)], key=lambda p: -_quality_score(p[0]))
     if len(good) < 3:
@@ -569,9 +617,12 @@ def enroll(frames, offsets_ms, token: str | None) -> dict:
             kept.append((o, j))
         if len(kept) == MAX_TEMPLATES - 1:
             break
-    images = [_shrink(j) for _o, j in kept[:MAX_IMAGES]]
-    data = _pack(images, [o.embedding for o, _j in kept])
-    return {"ok": True, "sealed": seal(data), "hash": hashlib.sha256(b"".join(images)).hexdigest(), "templates": len(kept), "liveness": live}
+    # Only face embeddings (128 numbers each, which cannot be turned back into a photo) are kept, encrypted. No photo is
+    # stored. Older records that still hold images stay readable.
+    embeddings = [o.embedding for o, _j in kept]
+    data = _pack([], embeddings)
+    digest = hashlib.sha256(json.dumps(embeddings).encode()).hexdigest()
+    return {"ok": True, "sealed": seal(data), "hash": digest, "templates": len(kept), "liveness": live}
 
 
 def _shrink(jpeg: bytes) -> bytes:
@@ -598,12 +649,18 @@ class Result:
     liveness: dict = field(default_factory=dict)
     frames_used: int = 0
     embedding: list | None = None  # kept only so a fully successful case may refresh the templates
+    identity: dict = field(default_factory=dict)  # random-pattern checks: flags, scores, moves, brightness, pattern
+    thumbnails: list = field(default_factory=list)  # small JPEGs of a failed step, for the analyst (encrypted when stored)
 
     def public(self) -> dict:
         return {
             "verdict": self.verdict, "score": self.score, "distance": self.distance, "hints": self.hints,
             "frames_used": self.frames_used, "liveness_ok": self.liveness.get("live"),
         }
+
+    @property
+    def flags(self) -> list:
+        return list(self.identity.get("flags") or [])
 
 
 def verify(sealed_templates: str | None, frames, offsets_ms, token: str | None, binding: str) -> Result:
@@ -614,6 +671,8 @@ def verify(sealed_templates: str | None, frames, offsets_ms, token: str | None, 
         return Result("no_template", hints=["There is no usable face on file for this account."])
     steps = redeem_challenge(token, binding) if challenge_required() else []
     cap = _read(frames, offsets_ms, want_embeddings=True)
+    if is_pattern(steps):
+        return _verify_pattern(templates, cap, steps, pattern_of(token))
     if not _visible(cap):
         return Result("poor_quality", hints=_visibility_hints(cap))
     live = check_liveness(cap, steps)
@@ -631,6 +690,68 @@ def verify(sealed_templates: str | None, frames, offsets_ms, token: str | None, 
     score = similarity(distance)
     best = good[per_frame.index(min(per_frame))]
     return Result(tier(score), score=score, distance=round(distance, 3), liveness=live, frames_used=len(good), embedding=best.embedding)
+
+
+def _match(templates: dict, cap: Capture) -> tuple:
+    """Median distance of the best frontal frames to the enrolled embeddings: (score, distance, frames used, best embedding)."""
+    good = sorted([o for o in cap.obs if _identity_grade(o)], key=lambda o: -_quality_score(o))[:4]
+    if len(good) < 2:
+        # Not enough clean frontal frames: still compare what there is, so the analyst sees a number, but do not decide on it.
+        rough = [o for o in cap.obs if o.embedding][:4]
+        if not rough:
+            return None, None, 0, None
+        per_frame = [min(_distance(o.embedding, t) for t in templates["embeddings"]) for o in rough]
+        distance = sorted(per_frame)[len(per_frame) // 2]
+        return similarity(distance), round(distance, 3), 0, None
+    per_frame = [min(_distance(o.embedding, t) for t in templates["embeddings"]) for o in good]
+    distance = sorted(per_frame)[len(per_frame) // 2]  # the median frame, so one odd frame cannot decide it
+    best = good[per_frame.index(min(per_frame))]
+    return similarity(distance), round(distance, 3), len(good), best.embedding
+
+
+def _verify_pattern(templates: dict, cap: Capture, steps: list[str], pattern: str | None) -> Result:
+    """Random-pattern check before a payment is released. Liveness and match are both scored; the reason codes decide
+    which way the flow goes (spoof: one retry then a hold; genuine: retries, then the device passcode)."""
+    from app import antispoof, identity
+
+    cfg = identity.config()
+    live = check_pattern(cap, steps)
+    a = live["analysis"]
+    score, distance, used, embedding = _match(templates, cap)
+    flags = list(a.flags)
+    if score is not None and used >= 2:
+        if score < UNCERTAIN:
+            flags.append("FACE_MISMATCH")
+        elif score < MATCH:
+            flags.append("FACE_UNCERTAIN")
+    elif not (set(flags) & identity.SPOOF):
+        flags.append("POOR_QUALITY")
+    flags = list(dict.fromkeys(sorted(flags, key=lambda f: (f not in identity.SPOOF, f))))
+    spoof = [f for f in flags if f in identity.SPOOF]
+    if spoof:
+        verdict = "no_match" if spoof == ["FACE_MISMATCH"] else "fake"
+    elif set(flags) - {"FACE_UNCERTAIN"}:
+        verdict = "poor_quality"
+    else:
+        verdict = tier(score) if score is not None else "poor_quality"
+    match_score = round(score / 100.0, 3) if score is not None else None
+    passed = verdict in {"match", "likely"} and a.liveness_score >= float(cfg["liveness_threshold"])
+    if verdict in {"match", "likely"} and not passed:
+        verdict = "poor_quality"
+        flags.append("POOR_QUALITY")
+    hints = list(a.hints)
+    if "FACE_UNCERTAIN" in flags:
+        hints.append("Face the camera in good light, with your whole face in view.")
+    info = {
+        "pattern": pattern, "steps": steps, "flags": flags, "scores": {k: round(v, 3) for k, v in a.scores.items()},
+        "liveness_score": round(a.liveness_score, 3), "match_score": match_score, "brightness": a.brightness, "moves": a.moves,
+        "class": "spoof" if spoof else ("pass" if passed else "genuine"),
+    }
+    thumbs = [] if passed else antispoof.thumbnails(cap, a, steps, int(cfg["thumbnail_px"]))
+    return Result(
+        verdict, score=score, distance=distance, hints=list(dict.fromkeys(hints)), liveness=live | {"analysis": None, "live": not spoof and a.liveness_score >= float(cfg["liveness_threshold"])},
+        frames_used=used, embedding=embedding if passed else None, identity=info, thumbnails=thumbs,
+    )
 
 
 def refresh(sealed_templates: str, embedding: list, jpeg: bytes | None = None) -> str | None:
