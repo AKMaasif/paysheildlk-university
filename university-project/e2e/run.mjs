@@ -56,6 +56,7 @@ try {
     DATABASE_URL: `sqlite:///${path.join(work, "e2e.db")}`,
     CHECKPOINT_PATH: path.join(work, "checkpoints.sqlite"),
     FACE_ENGINE: "legacy",
+    VERIFY_QUESTIONS: "true", // the browser suite covers the question rounds; the shipped default has none
     RATE_LIMIT_SCALE: "20",
     DEMO_ASSIST: "true",
     XAI_API_KEY: "",
