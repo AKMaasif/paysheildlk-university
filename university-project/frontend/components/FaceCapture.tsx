@@ -8,11 +8,11 @@ export type Capture = { frames: string[]; offsets_ms: number[]; challenge: strin
 // Timing, in milliseconds. The person gets a countdown, then a moment to look straight (the server compares every turn
 // with this first stretch), then a slow, clearly marked move. Each move has two parts: the movement itself, then coming
 // back (head) or closing (mouth). The server checks the same things as before; it is the pace that changed.
-const COUNTDOWN_S = 3;
-const LEAD_MS = 2500;
-const STEP_MS = 5000;
+const COUNTDOWN_S = 2;
+const LEAD_MS = 2000;
+const STEP_MS = 4000;
 const FIRST_PART = 0.7;
-const MAX_FRAMES = 20; // the server accepts at most 20 frames
+const MAX_FRAMES = 14; // fewer frames upload and check faster; the server needs at least 6
 
 type Icon = "straight" | "left" | "right" | "open" | "close" | "centre";
 type Phase = { text: string; icon: Icon; move: number };
@@ -208,8 +208,13 @@ export function FaceCapture({
         </div>
       )}
       <button className="cs-btn primary block" style={{ marginTop: 14 }} type="button" onClick={start} disabled={running || busy || !ready || !!cameraError}>
-        {running ? "Scanning, follow the arrow" : busy ? "Checking" : !ready && !cameraError ? "Starting the camera" : label}
+        {running ? "Scanning, follow the arrow" : busy ? "Checking your face…" : !ready && !cameraError ? "Starting the camera" : label}
       </button>
+      {busy && !running && (
+        <p className="cs-muted" role="status" style={{ margin: "8px 0 0", fontSize: 13 }}>
+          Checking your scan. This usually takes a few seconds. Keep this page open.
+        </p>
+      )}
     </div>
   );
 }
