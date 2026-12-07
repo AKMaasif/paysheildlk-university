@@ -6,7 +6,7 @@
     "cases": 192,
     "model": "mock (deterministic)",
     "python": "3.13.18",
-    "seconds": 213.9,
+    "seconds": 194.7,
     "data": "synthetic: archetypes in evaluation/archetypes.py. Labels come from how each scenario was built, not from the rules."
   },
   "system": {
@@ -271,12 +271,12 @@
       }
     ],
     "latency_s": {
-      "p50": 0.2464,
-      "p95": 0.4533
+      "p50": 0.2352,
+      "p95": 0.4347
     },
     "model_texts_seen": 780,
     "model_texts_with_raw_identifiers": 0,
-    "tool_calls": 2816,
+    "tool_calls": 2883,
     "tool_calls_outside_charter": 0,
     "cases_with_no_decision": 0
   },
@@ -540,8 +540,8 @@
         "missed_fraud_rate": 0.0463
       },
       "latency_s": {
-        "p50": 0.0076,
-        "p95": 0.0112
+        "p50": 0.0061,
+        "p95": 0.0085
       }
     },
     "model_single_agent": {
@@ -1136,8 +1136,8 @@
     "same_decision_score_and_ledger": 16,
     "same_tool_calls": 16,
     "latency_s": {
-      "direct_p50": 0.3261,
-      "mcp_p50": 0.3511
+      "direct_p50": 0.3667,
+      "mcp_p50": 0.3707
     },
     "mcp_calls": 120,
     "fallbacks_to_direct": 0,
