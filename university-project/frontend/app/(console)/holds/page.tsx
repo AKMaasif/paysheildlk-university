@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { DataTable, Note, PageHeader } from "@/components/ui";
 import { matchesQuery, useShell } from "@/components/Shell";
 import { api } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 import { chipFor, colombo, lkr, statusLabel } from "@/lib/format";
 
 type Hold = {
@@ -28,7 +29,7 @@ export default function HoldsPage() {
   const { refreshKey, query, refresh, setDetails, user } = useShell();
   const [rows, setRows] = useState<Hold[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
-  const [reason, setReason] = useState("Confirmed with the customer off-channel.");
+  const reason = useRef("Confirmed with the customer off-channel."); // read when a button is pressed; the side panel is not redrawn while typing
   const [error, setError] = useState("");
 
   function load() {
@@ -38,13 +39,15 @@ export default function HoldsPage() {
   }
   useEffect(() => { load(); }, [refreshKey]);
 
-  async function act(row: Hold, action: "release" | "block") {
+  async function act(row: Hold, action: "release" | "block"): Promise<string> {
     setError("");
     try {
-      await api(`/api/transactions/${row.transaction_id}/override`, { method: "POST", body: JSON.stringify({ action, reason }) });
+      await api(`/api/transactions/${row.transaction_id}/override`, { method: "POST", body: JSON.stringify({ action, reason: reason.current }) });
       refresh();
+      return action === "release" ? `Payment released: ${lkr(row.amount_lkr)} to ${row.payee}.` : `Payment blocked: ${lkr(row.amount_lkr)} to ${row.payee} will not be sent.`;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Override failed");
+      throw err;
     }
   }
 
@@ -63,10 +66,10 @@ export default function HoldsPage() {
         { label: "New payee", value: row.new_payee ? "Yes" : "No" },
         { label: "Override", value: can ? (
           <div>
-            <label className="field"><span>Reason</span><textarea rows={3} value={reason} onChange={(event) => setReason(event.target.value)} /></label>
+            <label className="field"><span>Reason</span><textarea rows={3} defaultValue={reason.current} onChange={(event) => { reason.current = event.target.value; }} /></label>
             <div className="row-actions">
-              <button className="btn primary" onClick={() => act(row, "release")}>Release</button>
-              <button className="btn danger" onClick={() => act(row, "block")}>Block</button>
+              <ActionButton className="btn primary" onAction={() => act(row, "release")} busyLabel="Releasing…" confirm="Click again to release the money" failure="The payment could not be released.">Release</ActionButton>
+              <ActionButton className="btn danger" onAction={() => act(row, "block")} busyLabel="Blocking…" confirm="Click again to block it" failure="The payment could not be blocked.">Block</ActionButton>
             </div>
           </div>
         ) : "Release and block sit with the bank supervisor." },
