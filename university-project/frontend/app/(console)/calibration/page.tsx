@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Note, PageHeader } from "@/components/ui";
 import { api } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 
 type Band = { from: number; to: number; cases: number; fraud: number; legitimate: number; hold_was_right: number | null };
 type Proposal = {
@@ -28,28 +29,32 @@ export default function CalibrationPage() {
   const load = useCallback(() => api<View>("/api/calibration").then(setData).catch((err) => setError(err.message)), []);
   useEffect(() => { load(); }, [load]);
 
-  async function propose() {
+  async function propose(): Promise<string> {
     setError(""); setMessage("");
     try {
       const body = await api<{ proposals: Proposal[] }>("/api/calibration/propose", { method: "POST" });
-      setMessage(body.proposals.length ? "The Analytics agent wrote a proposal. It changes nothing until an analyst approves it." : "The evidence does not support a change right now.");
+      const text = body.proposals.length ? "The Analytics agent wrote a proposal. It changes nothing until an analyst approves it." : "The evidence does not support a change right now.";
+      setMessage(text);
       load();
-    } catch (err) { setError(err instanceof Error ? err.message : "Could not ask for a proposal"); }
+      return text;
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not ask for a proposal"); throw err; }
   }
 
-  async function decide(id: string, decision: "approve" | "reject") {
+  async function decide(id: string, decision: "approve" | "reject"): Promise<string> {
     setError(""); setMessage("");
     try {
       await api(`/api/calibration/proposals/${id}/decide`, { method: "POST", body: JSON.stringify({ decision, note: note[id] || "" }) });
-      setMessage(decision === "approve" ? "Approved. The new hold score is in force now." : "Rejected. Nothing changed.");
+      const text = decision === "approve" ? "Approved. The new hold score is in force now." : "Rejected. Nothing changed.";
+      setMessage(text);
       load();
-    } catch (err) { setError(err instanceof Error ? err.message : "Could not record the decision"); }
+      return text;
+    } catch (err) { setError(err instanceof Error ? err.message : "Could not record the decision"); throw err; }
   }
 
-  async function reset() {
+  async function reset(): Promise<string> {
     setError(""); setMessage("");
-    try { await api("/api/calibration/reset", { method: "POST" }); setMessage("Back to the default hold score."); load(); }
-    catch (err) { setError(err instanceof Error ? err.message : "Could not reset"); }
+    try { await api("/api/calibration/reset", { method: "POST" }); setMessage("Back to the default hold score."); load(); return "Back to the default hold score."; }
+    catch (err) { setError(err instanceof Error ? err.message : "Could not reset"); throw err; }
   }
 
   if (!data) return <p className="quiet">{error || "Loading"}</p>;
@@ -66,12 +71,12 @@ export default function CalibrationPage() {
           <h2>Hold score</h2>
           <p style={{ fontSize: 34, margin: "6px 0" }}>{hold.value}</p>
           <p className="quiet">Default {hold.default}. Limits {hold.min} to {hold.max}. A payment scoring this or more is held for the customer. The block-at-once rule and the swap-plus-warning-sign rule do not depend on it.</p>
-          {hold.value !== hold.default && data.can_approve && <button className="btn" onClick={reset}>Reset to the default</button>}
+          {hold.value !== hold.default && data.can_approve && <ActionButton className="btn" onAction={reset} busyLabel="Resetting…" confirm="Click again to reset the hold score">Reset to the default</ActionButton>}
         </div>
         <div className="card">
           <h2>What it learned from</h2>
           <p className="quiet">{data.evidence.answered_cases} held payments with a customer answer. It needs {data.min_cases} in the lowest band, and no confirmed fraud in it, before it will propose raising the score.</p>
-          {<button className="btn primary" onClick={propose}>Ask the Analytics agent for a proposal</button>}
+          {<ActionButton className="btn primary" onAction={propose} busyLabel="The Analytics agent is working…" minMs={900} failure="The proposal could not be made.">Ask the Analytics agent for a proposal</ActionButton>}
           <p className="fine">Limit: nobody reports fraud on payments that were released, so the system can only see whether holds were right. It cannot see what it missed.</p>
         </div>
       </div>
@@ -104,8 +109,8 @@ export default function CalibrationPage() {
             {p.status === "pending" && data.can_approve && (
               <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                 <input placeholder="Why (optional)" value={note[p.id] || ""} onChange={(e) => setNote({ ...note, [p.id]: e.target.value })} style={{ flex: 1, minWidth: 200 }} />
-                <button className="btn primary" onClick={() => decide(p.id, "approve")}>Approve</button>
-                <button className="btn" onClick={() => decide(p.id, "reject")}>Reject</button>
+                <ActionButton className="btn primary" onAction={() => decide(p.id, "approve")} busyLabel="Approving…" confirm="Click again to approve">Approve</ActionButton>
+                <ActionButton className="btn" onAction={() => decide(p.id, "reject")} busyLabel="Rejecting…">Reject</ActionButton>
               </div>
             )}
             {p.status === "pending" && !data.can_approve && <p className="quiet">Waiting for a fraud analyst or the super admin.</p>}
