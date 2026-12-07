@@ -71,7 +71,7 @@ def fail_safe(case_id: str, reason: str) -> str:
             customer_id,
             case_id,
             "Payment still on hold",
-            "Something went wrong on our side. Your payment is held and a person on the fraud desk has the case. No money has moved.",
+            "Something went wrong on our side. Your payment is held and a person on the fraud desk has the case. No money has moved. " + tools.care_line(),
         )
     return status
 
