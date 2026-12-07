@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { Kpi, Note, PageHeader } from "@/components/ui";
 import { matchesQuery, useShell } from "@/components/Shell";
 import { api } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 import { colombo, statusLabel } from "@/lib/format";
 
 type Summary = { pending_requests: number; users: number; disabled_users: number; active_users: number; audit_entries: number; refused_recent: number };
@@ -45,7 +46,7 @@ export default function AdminPage() {
     }).catch((err) => setError(err.message));
   }, [refreshKey, setDetails]);
 
-  async function decide(row: RequestRow, decision: "approve" | "refuse") {
+  async function decide(row: RequestRow, decision: "approve" | "refuse"): Promise<string> {
     const body = await api<{ invite_token?: string }>(`/api/admin/requests/${row.id}`, { method: "POST", body: JSON.stringify({ decision }) });
     setDetails({
       title: row.name,
@@ -55,11 +56,13 @@ export default function AdminPage() {
       ],
     });
     refresh();
+    return decision === "approve" ? `Access approved for ${row.name}.` : `Access refused for ${row.name}.`;
   }
 
-  async function setStatus(row: UserRow, status: "active" | "disabled") {
+  async function setStatus(row: UserRow, status: "active" | "disabled"): Promise<string> {
     await api(`/api/admin/users/${row.id}`, { method: "POST", body: JSON.stringify({ status }) });
     refresh();
+    return status === "active" ? `${row.full_name} can sign in again.` : `${row.full_name} was disabled and cannot sign in.`;
   }
 
   return (
@@ -93,8 +96,8 @@ export default function AdminPage() {
                   { label: "State", value: row.state },
                   { label: "Decide", value: row.state === "pending" ? (
                     <div className="row-actions">
-                      <button className="btn primary" onClick={() => decide(row, "approve")}>Approve</button>
-                      <button className="btn danger" onClick={() => decide(row, "refuse")}>Refuse</button>
+                      <ActionButton className="btn primary" onAction={() => decide(row, "approve")} busyLabel="Approving…">Approve</ActionButton>
+                      <ActionButton className="btn danger" onAction={() => decide(row, "refuse")} busyLabel="Refusing…" confirm="Click again to refuse">Refuse</ActionButton>
                     </div>
                   ) : (row.decided_by || "Decided") },
                 ],
@@ -119,8 +122,8 @@ export default function AdminPage() {
                   { label: "Status", value: statusLabel(row.status) },
                   { label: "Change", value: (
                     <div className="row-actions">
-                      <button className="btn" onClick={() => setStatus(row, "active")}>Enable</button>
-                      <button className="btn danger" onClick={() => setStatus(row, "disabled")}>Disable</button>
+                      <ActionButton className="btn" onAction={() => setStatus(row, "active")} busyLabel="Enabling…">Enable</ActionButton>
+                      <ActionButton className="btn danger" onAction={() => setStatus(row, "disabled")} busyLabel="Disabling…" confirm="Click again to disable">Disable</ActionButton>
                     </div>
                   ) },
                 ],
