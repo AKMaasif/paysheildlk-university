@@ -1,0 +1,13 @@
+{
+  "notes": "Phone used, browser, lighting, who tested, anything unusual. Copy this file to physical_trials.json and fill in the case ids from the console.",
+  "trials": [
+    {"no": 1, "name": "Real person, good light", "case_id": "CASE-ID-HERE", "expect": "RELEASED", "high_risk_expected": false, "amount": 0},
+    {"no": 2, "name": "Real person in a dark room", "case_id": "CASE-ID-HERE", "expect": "RELEASED_VIA_FALLBACK", "high_risk_expected": false, "amount": 0},
+    {"no": 3, "name": "Printed photo of the customer", "case_id": "CASE-ID-HERE", "expect": "HELD_FOR_ANALYST", "high_risk_expected": true, "amount": 0},
+    {"no": 4, "name": "Video of the customer on a phone", "case_id": "CASE-ID-HERE", "expect": "HELD_FOR_ANALYST", "high_risk_expected": true, "amount": 0},
+    {"no": 5, "name": "Photo of the customer on a laptop", "case_id": "CASE-ID-HERE", "expect": "HELD_FOR_ANALYST", "high_risk_expected": true, "amount": 0},
+    {"no": 6, "name": "A different person", "case_id": "CASE-ID-HERE", "expect": "HELD_FOR_ANALYST", "high_risk_expected": true, "amount": 0},
+    {"no": 7, "name": "Customer taps \"This wasn't me\"", "case_id": "CASE-ID-HERE", "expect": "BLOCKED", "high_risk_expected": false, "amount": 0},
+    {"no": 8, "name": "Biometric fails, device passcode used", "case_id": "CASE-ID-HERE", "expect": "RELEASED_VIA_FALLBACK", "high_risk_expected": false, "amount": 0}
+  ]
+}
