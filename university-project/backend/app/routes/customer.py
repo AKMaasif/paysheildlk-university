@@ -214,6 +214,7 @@ def customer_home(user: User = Depends(require_customer)):
                 "phone": user.phone,
                 "must_change_password": bool(user.must_change_password),
             },
+            "care": {"phone": runtime.settings.customer_care_phone, "hours": runtime.settings.customer_care_hours},
             "open_cases": open_count,  # how many payments are waiting on this customer, so the page can say so
             "active": None
             if active is None
