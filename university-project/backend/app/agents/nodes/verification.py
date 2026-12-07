@@ -29,13 +29,14 @@ def _round_prompt(customer_id: str, round_no: int, avoid: list | None = None) ->
     return {"stored": stored, "asked": [item["id"] for item in shown], "public": {"type": "knowledge", "round": round_no, "questions": shown, "notice": "" if round_no == 1 else "Let's try another set"}}
 
 
-def _liveness_prompt(case_id: str, retake: bool = False, hints: list | None = None) -> dict:
-    """The selfie step. With real face verification it carries a signed random challenge for this case."""
+def _liveness_prompt(case_id: str, retake: bool = False, hints: list | None = None, previous: str | None = None) -> dict:
+    """The selfie step. With real face verification it carries a signed random challenge for this case, never the same
+    pattern as the one before."""
     from app import face
 
     prompt: dict = {"type": "liveness", "challenge": "Turn your head slightly between the two frames."}
     if face.mode() == "dlib":
-        ch = face.issue_challenge(case_id)
+        ch = face.issue_challenge(case_id, previous=previous)
         prompt = {"type": "liveness", "challenge": "Look at the camera and follow the instructions.", "face": ch}
     prompt["steps"] = 2 if _questions_on() else 1
     if retake:
@@ -71,6 +72,22 @@ def verification_prep(state: CaseState) -> dict:
     _sender, order = _receive(state, "verification_prep", "verification", ("wait_customer",))
     if order.get("customer_decision") != "yes":
         raise PermissionError("verification only starts on a signed yes")
+    from app import face
+    from app.passkeys import has_passkey
+
+    if face.mode() == "dlib" and has_passkey(state["customer_id"]):
+        # Step 1: the registered phone confirms its owner (Face ID or fingerprint). Then the live face check.
+        from app.agents.nodes.identity_flow import device_prompt
+
+        set_case_fields(case_id, status="waiting_liveness", customer_decision="yes", pending_prompt=device_prompt(), liveness_strikes=0, knowledge_round=0, **_fresh_clock())
+        emit(case_id, agent="verification", state="waiting_for_customer", message="Customer said the payment was theirs. Step 1: the registered phone confirms its owner.", handoff_from="customer", handoff_to="verification")
+        return {"customer_decision": "yes", "step": "device", "liveness_strikes": 0, "knowledge_round": 0}
+    return _begin_face(state)
+
+
+def _begin_face(state: CaseState) -> dict:
+    """Step 2 (or the only step when the customer has no passkey): the live face scan."""
+    case_id = state["case_id"]
     now = utcnow()
     from app.db import session_scope
     from app.models import User
@@ -121,6 +138,13 @@ def verify_wait(state: CaseState) -> dict:
         return {"timed_out": True, "verification_passed": False, "step": "timeout", "customer_decision": "yes", **_send(state["case_id"], "verify_wait", "escalate", {"reason": "timeout"})}
     payload = payload if isinstance(payload, dict) else {}
     case_id = state["case_id"]
+    if step in {"device", "passcode"}:
+        from app.agents.nodes import identity_flow
+
+        enforce("verification", "liveness_check")
+        if step == "device":
+            return identity_flow.after_device(state, payload, _begin_face)
+        return identity_flow.after_passcode(state, payload)
     if step == "liveness":
         enforce("verification", "liveness_check")
         from app import face
@@ -201,6 +225,16 @@ def _face_step(state: CaseState, payload: dict) -> dict:
     except (face.ChallengeError, face.BadCapture) as exc:
         # An expired or reused challenge, or a broken upload, is not evidence against the customer.
         result = face.Result("poor_quality", hints=[str(exc)])
+    if result.identity:
+        from app.agents.nodes import identity_flow
+
+        def start_questions(res):
+            prompt = _round_prompt(customer_id, 1)
+            set_case_fields(case_id, status="waiting_verification", knowledge_round=1, pending_prompt=prompt["public"], **_fresh_clock())
+            rounds = 4 if res.verdict == "match" else 2
+            return {"step": "knowledge", "knowledge_round": 1, "max_rounds": rounds, "face_score": res.score or 0.0, "_stored": prompt["asked"], "asked_before": list(prompt["asked"])}
+
+        return identity_flow.after_face(state, result, start_questions, _liveness_prompt)
     live = result.liveness or {}
     emit(
         case_id,
@@ -263,7 +297,7 @@ def _face_step(state: CaseState, payload: dict) -> dict:
 def route_verification(state: CaseState) -> str:
     if state.get("timed_out"):
         return "escalate"
-    if state.get("step") in {"liveness", "knowledge"}:
+    if state.get("step") in {"liveness", "knowledge", "device", "passcode"}:
         return "verify_wait"
     if state.get("verification_passed"):
         return "release"
