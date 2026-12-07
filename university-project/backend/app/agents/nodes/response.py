@@ -52,7 +52,7 @@ def response(state: CaseState) -> dict:
         case_id,
         "Payment blocked",
         f"The transfer is blocked and no money left your account. A SIM freeze request was recorded, reference {freeze.get('reference')}, "
-        "but your mobile operator has not been told. Call your operator and your bank on the numbers printed on your SIM pack and your card.",
+        "but your mobile operator has not been told. Call your operator on the number printed on your SIM pack. " + tools.care_line(),
         sms_body=sms,
     )
     _note(case_id, "response", f"reason: {reason}\nfreeze: {freeze.get('reference')}", handoff_to="case")
