@@ -553,6 +553,15 @@ def alert_customer(user_id: str, case_id: str, amount_lkr: int, payee: str, sms_
     return {"push": push, "email": email, "sms": sms}
 
 
+def care_line() -> str:
+    """One sentence that tells a customer who to call when something needs a person. Not used in an SMS (the SMS safety
+    check refuses long digit groups, which a phone number has)."""
+    from app.runtime import runtime
+
+    settings = runtime.settings
+    return f"Please contact customer care on {settings.customer_care_phone} ({settings.customer_care_hours.lower()})."
+
+
 def outcome_notice(user_id: str, case_id: str, title: str, body: str, sms_body: str | None = None) -> dict:
     push = send_push(user_id, case_id, title, body, {"case_id": case_id, "kind": "outcome"})
     email = send_email(user_id, case_id, title, body)
@@ -565,6 +574,7 @@ def outcome_notice(user_id: str, case_id: str, title: str, body: str, sms_body: 
 
 __all__ = [
     "alert_customer",
+    "care_line",
     "apply_policy",
     "ask_security_questions",
     "block_transaction",
