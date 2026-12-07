@@ -3,7 +3,7 @@
 <p align="center"><img src="university-project/docs/branding/poster.png" alt="PayShield.lk poster" width="100%"></p>
 
 > **A SIM swap is the moment a fraudster takes over a customer's phone number. PayShield.lk holds the money until the real customer answers on their own phone.**<br>
-> *A telecom feed and a bank feed are read together. A fixed rule layer holds, blocks or releases the payment. The customer confirms with a live face scan and security questions. A language model writes the analyst's note. It never decides.*
+> *A telecom feed and a bank feed are read together. A fixed rule layer holds, blocks or releases the payment. The customer confirms with a live face scan on their own phone. A language model writes the analyst's note. It never decides.*
 
 **Pilot desk for SIM-swap fraud on Sri Lankan bank payments · demonstration bank: BankCylone (fictional)**
 
@@ -48,7 +48,7 @@ SIM change. Nobody sees both at the same time.
 | 1. Read both feeds | A **Telecom agent** reads SIM-swap, handset, location and port-out signals. A **Banking agent** reads recent payments and compares the new payment with what is usual for that customer. They work in parallel. |
 | 2. Score and decide | A **Risk agent** adds up the warning signs. A **Policy** layer, with no model in it, decides to **release**, **hold** or **block**. |
 | 3. Ask the real customer | For a hold, the **Alert agent** asks "Did you make this payment?" in the customer's registered app. The SMS and email are generic, with no link and no code. |
-| 4. Prove it is them | If the customer says yes, the **Verification agent** asks for a live face scan (look straight, turn left, turn right) and then rounds of security questions. |
+| 4. Prove it is them | If the customer says yes, the **Verification agent** asks for a live face scan (look straight, turn left, turn right). A good match goes to a last check and then releases the money. Rounds of security questions can be switched on (`VERIFY_QUESTIONS=true`). |
 | 5. Act | A pass releases the money. A fake face, failed answers, or a "No, this was not me" go to the **Response agent**, the only one that can block the payment, request a SIM freeze and lock the account. No answer in time goes to a human analyst, and the money stays held. |
 | 6. Record | The **Report agent** checks every note against the facts and files a PDF incident report and a customer receipt. |
 
@@ -73,7 +73,7 @@ The same stack also runs fully local at `http://localhost:3000` (fraud desk cons
 <td width="25%" valign="top"><img src="university-project/docs/customer-site/16-phone-register.png" alt="Customer registration on a phone" width="100%"><br><sub><b>Register</b>: details must match the bank's record.</sub></td>
 <td width="25%" valign="top"><img src="university-project/docs/customer-site/08-home-payment-question.png" alt="The payment question on the customer's home screen" width="100%"><br><sub><b>The question</b>: "Did you make this payment?" The money stays held.</sub></td>
 <td width="25%" valign="top"><img src="university-project/docs/face-verification/f2-verify-face-scan.png" alt="The face scan step" width="100%"><br><sub><b>Face scan</b>: straight, left, then right.</sub></td>
-<td width="25%" valign="top"><img src="university-project/docs/customer-site/14-home-questions.png" alt="Security questions" width="100%"><br><sub><b>Security questions</b>: three at a time.</sub></td>
+<td width="25%" valign="top"><img src="university-project/docs/customer-site/14-home-questions.png" alt="Security questions" width="100%"><br><sub><b>Optional questions</b>: off by default (<code>VERIFY_QUESTIONS</code>).</sub></td>
 </tr>
 </table>
 
@@ -114,7 +114,7 @@ timeline) as JSON, and the **incident report PDF** for each case.
 **Customer site (mobile first)**
 - Registration against the bank's own record, with a **live face scan**, an authenticator app and a chosen username and password.
 - Sign-in with username, password and a 6-digit authenticator code. The password alone never opens a session.
-- Account summary and transactions, the payment question, **face verification** and **security questions**, and a forced password change after any alert.
+- Account summary and transactions, the payment question, **face verification** (with optional security questions), and a forced password change after any alert.
 - Live updates over a WebSocket, backed by a refresh every four seconds.
 
 **Alerts**
@@ -146,7 +146,7 @@ flowchart TD
   POL -->|hold| AL[Alert agent]
   AL --> CU[Customer on registered phone]
   CU -->|No| RESP
-  CU -->|Yes| VE["Verification agent<br>face scan + questions"]
+  CU -->|Yes| VE["Verification agent<br>face scan"]
   VE -->|pass| REL[Release]
   VE -->|fail| RESP
   REL --> REP
@@ -181,7 +181,7 @@ identical); the extra cost is time, about 250 ms per case, because every handoff
 4. Everything sent to a model is first **masked**: raw phone numbers, NIC, email and account numbers never reach it (0 leaks in 780 texts).
 5. **Risk** scores the signals. **Policy** applies the rule table and, for a hold, places the hold on the ledger.
 6. **Alert** notifies the customer. The graph stops at `interrupt()`; the case waits in Postgres.
-7. The customer's answer resumes the case. **Verification** runs the face scan and questions. Before any release, the signals are **re-checked** (the last look before release).
+7. The customer's answer resumes the case. **Verification** runs the face scan (and the optional questions). Before any release, the signals are **re-checked** (the last look before release).
 8. **Response** or a release finishes the case. **Report** checks each note against its facts, files the PDF and sends the receipt.
 9. Every step is written to a hash-chained audit log and to the live stream the console shows.
 
@@ -197,7 +197,7 @@ Each agent has a written charter in code (`backend/app/charters.py`). A call to 
 | **Risk** | Score the signals | compute score | hold, block, release, lock | Scores only. Policy decides |
 | **Policy** | Release, hold or block by rule | score, hold, last-look check, release of a low-risk payment | lock account, report, SMS | No model. May hold, may release a low-risk payment |
 | **Alert** | Tell the customer, no links, no codes | push, email, SMS | block, release, lock | Notifies only |
-| **Verification** | Face match, then security questions | liveness, face match, questions, last-look check, release after a pass | block, lock, report | Releases only after a pass. A fake or wrong face twice goes to Response. An unsure face goes to a person |
+| **Verification** | Face match (security questions optional) | liveness, face match, questions (if on), last-look check, release after a pass | block, lock, report | Releases only after a pass. A fake or wrong face twice goes to Response. An unsure face goes to a person |
 | **Response** | Block, SIM freeze, account lock | block, SIM freeze request, lock | release, report | The only agent that may block. Fails closed |
 | **Analytics** | Count payments by district, province, day; propose a threshold change | aggregate, brief, propose | hold, block, release, lock, report, any message | Proposals change nothing until an analyst approves |
 | **Report** | Check notes, file the report, send the receipt | review notes, report, deliver report | block, release, lock | A note that fails the check is replaced by the rules text |
@@ -213,7 +213,7 @@ Each agent has a written charter in code (`backend/app/charters.py`). A call to 
 | SIM swap within 72 hours, **and** at least Rs. 50,000, **and** any of: new payee, port-out, new-device sign-in, password reset within 12 hours | **Hold**, whatever the score |
 | Otherwise | **Release** |
 | Customer says "No, this was not me" | Response blocks, requests a SIM freeze and limits the account |
-| Face fails twice, or a fourth question round fails | Response blocks |
+| Face fails twice (or, with questions on, a fourth question round fails) | Response blocks |
 | Face unsure, no answer in 10 minutes, or the check could not settle it | A human analyst decides; the money stays held |
 | Any agent crashes or a model is down | The rules still decide; the transfer stays held rather than released |
 
@@ -224,7 +224,7 @@ Each agent has a written charter in code (`backend/app/charters.py`). A call to 
 - **Synthetic data.** All results come from invented customers and simulated feeds. They say how the design behaves, not what real fraud rates would be.
 - **Simulated operator.** The telecom feed has the CAMARA SIM Swap shape; connecting a real operator means changing `TELCO_BASE_URL` and agreeing terms with that operator. A SIM freeze is recorded as a request; no operator integration sends it.
 - **False holds.** In the benchmark 26.2% of legitimate payments are held and then released after the customer's check. That is a cost in customer friction. The missed-fraud rate on payments designed to slip under the thresholds (the "red team" group) is 6.9%.
-- **Face matching** is a demonstration-grade engine; lighting, camera and the person's pose affect it. It does not replace the questions.
+- **Face matching** is a demonstration-grade engine; lighting, camera and the person's pose affect it. With security questions switched off (the default), it is the only check after "yes", so a good match plus the last-look check releases the payment.
 - **Delivery receipts.** No provider callback is integrated, so the system never claims a message was "delivered".
 - **Sessions.** Browser sessions use HttpOnly cookies and need the site and API on one address (the proxy provides this). A password change does not end other sessions; "sign out" ends the current one.
 - **One shared database** in the demo. Use "Reset demo state" between audiences.
