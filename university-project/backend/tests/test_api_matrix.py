@@ -54,6 +54,9 @@ POLICY = {
     ("GET", "/api/customer/account"): CUSTOMER, ("POST", "/api/customer/cases/{case_id}/liveness"): CUSTOMER,
     ("GET", "/api/customer/cases/{case_id}/receipt"): CUSTOMER, ("POST", "/api/customer/cases/{case_id}/respond"): CUSTOMER,
     ("POST", "/api/customer/cases/{case_id}/verify"): CUSTOMER, ("POST", "/api/customer/devices"): CUSTOMER,
+    ("GET", "/api/customer/passkeys"): CUSTOMER, ("POST", "/api/customer/passkeys/options"): CUSTOMER, ("POST", "/api/customer/passkeys"): CUSTOMER,
+    ("POST", "/api/customer/cases/{case_id}/passkey/options"): CUSTOMER, ("POST", "/api/customer/cases/{case_id}/passkey"): CUSTOMER,
+    ("GET", "/api/cases/{case_id}/identity"): OPERATORS,
     ("GET", "/api/customer/home"): CUSTOMER, ("POST", "/api/customer/password"): CUSTOMER,
     ("POST", "/api/customer/totp/setup"): CUSTOMER,
 }
