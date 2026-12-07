@@ -7,7 +7,17 @@ from fastapi import APIRouter
 from app.agents.runner import (
     process_timeouts,  # noqa: F401  (tests drive the sweeper without the HTTP layer)
 )
-from app.routes import admin, auth, console, customer, demo, health, stream, telco
+from app.routes import (
+    admin,
+    auth,
+    console,
+    customer,
+    demo,
+    health,
+    identity,
+    stream,
+    telco,
+)
 from app.routes.common import (  # noqa: F401
     VerifyIn,
     _client_ip,
@@ -23,7 +33,7 @@ from app.routes.common import (  # noqa: F401
 )
 
 router = APIRouter()
-for module in (health, auth, telco, console, customer, admin, demo, stream):
+for module in (health, auth, telco, console, customer, admin, demo, stream, identity):
     router.include_router(module.router)
 
 __all__ = ["process_timeouts", "router"]
