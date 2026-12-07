@@ -113,3 +113,12 @@ def external_services() -> tuple[str | None, str | None]:
 
         redis.Redis.from_url(redis_url).flushall()
     return database, redis_url
+
+
+def operator_headers(client=None, role: str = "analyst") -> dict:
+    """Signed-in headers for a seeded operator (the console's own sign-in is tested elsewhere)."""
+    from app.runtime import runtime
+    from app.security import create_token
+
+    users = {"analyst": "usr_analyst", "admin": "usr_admin", "supervisor": "usr_supervisor"}
+    return {"Authorization": "Bearer " + create_token(runtime.settings, users[role], role)}
