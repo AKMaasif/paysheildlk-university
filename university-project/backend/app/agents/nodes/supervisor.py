@@ -63,7 +63,9 @@ def escalate(state: CaseState) -> dict:
         agent="supervisor",
         state="done",
         message=(
-            "The face check could not settle who this is. A human analyst has the case. The transfer stays held."
+            state["hold_analyst"] + " The transfer stays held."
+            if state.get("hold_analyst")
+            else "The face check could not settle who this is. A human analyst has the case. The transfer stays held."
             if state.get("escalation_reason") == "face"
             else f"No customer response inside {_waited()}. A human analyst has the case. The transfer stays held."
         ),
@@ -83,7 +85,9 @@ def escalate(state: CaseState) -> dict:
         case_id,
         "Payment still on hold",
         (
-            "We could not confirm your identity from the face check. The payment is still held and a person on the fraud desk will review it. "
+            state["hold_message"] + " "
+            if state.get("hold_message")
+            else "We could not confirm your identity from the face check. The payment is still held and a person on the fraud desk will review it. "
             if state.get("escalation_reason") == "face"
             else "We did not get an answer in time. The payment is still held and a person on the fraud desk has the case. "
         )
