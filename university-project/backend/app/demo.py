@@ -1,3 +1,4 @@
+import logging
 from datetime import timedelta
 from functools import lru_cache
 
@@ -5,15 +6,21 @@ from app.db import session_scope
 from app.models import (
     Case,
     CaseEvent,
+    DecisionSnapshot,
+    Device,
     Notification,
     Report,
+    RevokedToken,
+    SecurityAnswer,
     SimEvent,
     Transaction,
     User,
 )
 from app.security import open_totp, totp_uri
-from app.seed import PILOT_ANSWERS
+from app.seed import CUSTOMERS, PILOT_ANSWERS
 from app.util import nid, utcnow
+
+log = logging.getLogger("payshield.demo")
 
 
 def next_case_id(session) -> str:
@@ -199,9 +206,64 @@ def assist(customer_id: str) -> dict:
         )
     return {
         **record,
+        "removable": is_removable(customer_id),
         "answers": PILOT_ANSWERS.get(customer_id, {}),
         "note": "Fictional customer. Type these details into the registration form. The face scan uses the phone camera.",
     }
+
+
+IN_PROGRESS = ("new", "running", "waiting_customer", "waiting_liveness", "waiting_verification", "escalating")
+
+
+def is_removable(customer_id: str) -> bool:
+    """The ten fictional pilot customers carry the seeded history and the scenarios, so only customers someone added can be removed."""
+    return customer_id not in {item["id"] for item in CUSTOMERS}
+
+
+class CustomerInUse(Exception):
+    pass
+
+
+def remove_customer(customer_id: str) -> dict:
+    """Delete a customer someone added, with everything that belongs to them: cases and their events, snapshots, reports,
+    SIM events and payments, messages, devices, security answers and revoked tokens. The audit log is kept on purpose, because
+    it is a hash chain and deleting from it would break it. Returns how many rows went."""
+    if not is_removable(customer_id):
+        raise PermissionError("This is one of the ten fictional demo customers that the scenarios and the history use. Only customers added with Add customer can be removed.")
+    removed: dict[str, int] = {}
+    with session_scope() as session:
+        user = session.get(User, customer_id)
+        if user is None or user.role != "customer":
+            raise LookupError(customer_id)
+        busy = session.query(Case).filter(Case.customer_id == customer_id, Case.status.in_(IN_PROGRESS)).count()
+        if busy:
+            raise CustomerInUse("This customer has a payment case in progress. Press Reset demo state, or wait for the case to finish, then try again.")
+        case_ids = [row[0] for row in session.query(Case.id).filter(Case.customer_id == customer_id).all()]
+        if case_ids:
+            for label, model in (("case_events", CaseEvent), ("snapshots", DecisionSnapshot), ("reports", Report), ("sim_events", SimEvent)):
+                removed[label] = session.query(model).filter(model.case_id.in_(case_ids)).delete(synchronize_session=False)
+        for label, model in (("notifications", Notification), ("security_answers", SecurityAnswer), ("devices", Device), ("revoked_tokens", RevokedToken)):
+            removed[label] = session.query(model).filter(model.user_id == customer_id).delete(synchronize_session=False)
+        removed["transactions"] = session.query(Transaction).filter(Transaction.customer_id == customer_id).delete(synchronize_session=False)
+        removed["cases"] = session.query(Case).filter(Case.customer_id == customer_id).delete(synchronize_session=False)
+        session.delete(user)
+        removed["customer"] = 1
+    _forget_checkpoints(case_ids)
+    return removed
+
+
+def _forget_checkpoints(case_ids: list[str]) -> None:
+    """The agent graph keeps a saved state for each case. Drop it too. Best effort: the customer is already gone."""
+    from app.runtime import runtime
+
+    saver = getattr(runtime, "checkpointer", None)
+    if saver is None:
+        return
+    for case_id in case_ids:
+        try:
+            saver.delete_thread(case_id)
+        except Exception as exc:  # a missing saved state is not a reason to fail the removal
+            log.info("could not drop the saved state of %s: %s", case_id, type(exc).__name__)
 
 
 def unregister(customer_id: str) -> bool:
