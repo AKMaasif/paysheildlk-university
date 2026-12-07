@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import HTTPException
 from pydantic import StringConstraints
 
-MAX_FRAMES = 20
+MAX_FRAMES = 24  # a four-step random pattern at about two frames a second
 FRAME_MAX_CHARS = 600_000  # one base64 frame, about 450 KB of image
 TOTAL_FRAME_CHARS = 6_000_000  # all frames of one request, about 4.5 MB of image
 MAX_BODY_BYTES = 8 * 1024 * 1024  # any request
