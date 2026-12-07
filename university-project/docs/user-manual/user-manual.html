@@ -162,13 +162,13 @@
   <div class="grid3 avoid">
     <div class="card"><b>Two feeds, one view</b>A telecom agent reads SIM, handset, location and port-out signals. A banking agent reads payments and compares them with what is usual for that customer.</div>
     <div class="card"><b>Rules decide</b>A fixed rule layer holds, blocks or releases. A language model only writes the analyst's note. It never moves money.</div>
-    <div class="card"><b>The customer proves it</b>A live face scan (straight, left, right) and security questions confirm it is the real person before a held payment is released.</div>
+    <div class="card"><b>The customer proves it</b>A live face scan (straight, left, right) confirms it is the real person before a held payment is released.</div>
   </div>
 
   <h3>Who uses it</h3>
   <table>
     <tr><th style="width:28%">Person</th><th>What they do</th></tr>
-    <tr><td><b>Customer</b></td><td>Registers once on their phone, answers "Did you make this payment?", completes the face scan and security questions when asked, and receives a receipt.</td></tr>
+    <tr><td><b>Customer</b></td><td>Registers once on their phone, answers "Did you make this payment?", completes the face scan when asked, and receives a receipt.</td></tr>
     <tr><td><b>Fraud analyst</b></td><td>Watches cases live, reviews held payments, reads incident reports and tunes the hold threshold.</td></tr>
     <tr><td><b>Bank supervisor</b></td><td>Decides held payments that the rules cannot settle and handles escalated cases.</td></tr>
     <tr><td><b>Telecom operator</b></td><td>Views SIM events and the feed that PayShield.lk uses.</td></tr>
@@ -203,7 +203,7 @@
   <ol class="steps">
     <li><b>The customer is asked.</b> "Did you make this payment?" appears in the app. The SMS and email are generic and carry no link and no code.</li>
     <li><b>"No, this was not me."</b> The payment is blocked, a SIM freeze is requested and the account is limited.</li>
-    <li><b>"Yes, this was me."</b> The customer does the face scan, then answers rounds of security questions.</li>
+    <li><b>"Yes, this was me."</b> The customer does the face scan. A good match goes to a last check, then the payment is released. (Rounds of security questions can be switched on with <code>VERIFY_QUESTIONS=true</code>.)</li>
     <li><b>A pass</b> re-checks the signals one last time, then releases the money. <b>A fake face, or failed answers,</b> block the payment.</li>
     <li><b>No answer.</b> After 3 minutes the customer is reminded. After 10 minutes a human analyst takes over and the money stays held.</li>
   </ol>
@@ -315,11 +315,11 @@ docker compose up --build</pre>
   <figure><img src="images/customer/08-home-payment-question.png" alt="The payment question"><figcaption>The question card. We will never text you a code. If someone calls and asks for one, hang up.</figcaption></figure>
   <div class="grid2">
     <div class="card"><b>No, this was not me</b>The payment is blocked, a SIM freeze is requested and your account is limited. You will then be asked to choose a new password.</div>
-    <div class="card"><b>Yes, this was me</b>Do the face scan (straight, left, right), then answer the security questions. A pass releases the payment.</div>
+    <div class="card"><b>Yes, this was me</b>Do the face scan (straight, left, right). A good match releases the payment after a last check.</div>
   </div>
-  <h4>Security questions</h4>
-  <p>Each round asks three of your eight security questions, in a random order. You can have up to four rounds. We never say which answer was wrong.</p>
-  <figure><img src="images/customer/14-home-questions.png" alt="Security questions"><figcaption>Security questions after a successful face scan.</figcaption></figure>
+  <h4>Security questions (optional)</h4>
+  <p>Off by default. When switched on (<code>VERIFY_QUESTIONS=true</code>), each round asks three of your eight security questions, in a random order, for up to four rounds. We never say which answer was wrong.</p>
+  <figure><img src="images/customer/14-home-questions.png" alt="Security questions"><figcaption>Optional security questions, shown only when switched on.</figcaption></figure>
   <h3>5.6 After an alert</h3>
   <ul>
     <li><b>Receipt.</b> You get a receipt that lists each step and its time.</li>
@@ -402,7 +402,7 @@ docker compose up --build</pre>
     <li>Press <b>Reset demo state</b>, choose <i>SIM swap and Rs. 200,000</i>, then press <b>Trigger case</b>.</li>
     <li>Press <b>Watch it live</b> to follow the agents on <b>Live activity</b>.</li>
     <li>On the phone site, sign in as Nimal. The question card appears. Press <b>Yes, this was me</b>.</li>
-    <li>Do the face scan (straight, left, right), then answer the security questions using the answers shown on Demo controls.</li>
+    <li>Do the face scan (straight, left, right). A good match releases the payment (security questions are off by default; with <code>VERIFY_QUESTIONS=true</code> answer them using the answers shown on Demo controls).</li>
     <li>Watch the payment release and the report appear on <b>Reports</b>.</li>
     <li>Press <b>Reset demo state</b> to remove the demo cases. The sample history stays, and any released demo payment is credited back to the account.</li>
   </ol>
@@ -518,7 +518,7 @@ docker compose --profile share up --build -d</pre>
     <tr><td>Risk</td><td>Score the signals</td><td>Hold, block, release, lock</td></tr>
     <tr><td>Policy</td><td>Release, hold or block by rule (no model)</td><td>Lock account, report, SMS</td></tr>
     <tr><td>Alert</td><td>Tell the customer</td><td>Block, release, lock</td></tr>
-    <tr><td>Verification</td><td>Face match, then questions</td><td>Block, lock, report</td></tr>
+    <tr><td>Verification</td><td>Face match (questions optional)</td><td>Block, lock, report</td></tr>
     <tr><td>Response</td><td>The only agent that may block, freeze the SIM or lock</td><td>Release, report</td></tr>
     <tr><td>Report and Analytics</td><td>Check notes, file the report and receipt; count payments and propose a threshold</td><td>Block, release, lock, or send messages</td></tr>
   </table>
@@ -579,7 +579,7 @@ cd e2e &amp;&amp; npm test</pre>
     <tr><td>The camera will not start</td><td>The page is not on <code>localhost</code> or <code>https</code>, or camera access was blocked. Allow the camera in the browser.</td></tr>
     <tr><td>The face scan is not accepted</td><td>Improve the light, keep your whole face in the oval, and turn a little further. Poor quality does not count against you.</td></tr>
     <tr><td>The authenticator code is rejected</td><td>Your phone's clock is wrong. Set the time automatically. Use the code for the correct account entry.</td></tr>
-    <tr><td>After "Yes" there is no face scan, only questions</td><td>No usable face is on file for that account, so the scan is skipped and four rounds of questions decide. Register the customer again with the face scan to test the full flow.</td></tr>
+    <tr><td>After "Yes" the case goes to a person instead of releasing</td><td>No usable face is on file for that account, or the scan was unsure twice. Register the customer again with the face scan, then retry.</td></tr>
     <tr><td>The phone cannot sign in through the tunnel</td><td>Set <code>COOKIE_SECURE=true</code>, restart, then sign out and try again.</td></tr>
     <tr><td>The shared link does not open</td><td>The tunnel window was closed, the computer slept, or Docker stopped. Start the tunnel again and share the new address.</td></tr>
     <tr><td>Live activity looks empty</td><td>After a reset it shows "No demo case yet". Trigger a case, or use <b>Watch it live</b>.</td></tr>
@@ -612,7 +612,7 @@ cd e2e &amp;&amp; npm test</pre>
     <li><b>Synthetic data.</b> Results come from invented customers and simulated feeds. They are not real fraud rates.</li>
     <li><b>Simulated operator.</b> The telecom feed has the shape of the GSMA CAMARA SIM Swap API. Connecting a real operator means changing <code>TELCO_BASE_URL</code> and agreeing terms. A SIM freeze is recorded as a request; nothing is sent to an operator.</li>
     <li><b>False holds.</b> About one in four legitimate payments in the benchmark is held and then released after the customer's check. The threshold can be tuned on the Calibration page.</li>
-    <li><b>Face matching</b> is demonstration grade. Light, camera and pose affect it, and it does not replace the security questions.</li>
+    <li><b>Face matching</b> is demonstration grade. Light, camera and pose affect it, and with security questions off (the default) it is the only check after "yes", followed by the last-look check before release.</li>
     <li><b>One shared demo database.</b> Use <i>Reset demo state</i> between audiences.</li>
     <li><b>Not a certified product.</b> There has been no third-party penetration test and no regulator approval.</li>
   </ul>
