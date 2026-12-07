@@ -161,7 +161,9 @@ def test_a_blocked_customer_is_told_in_plain_words_that_no_money_left_the_accoun
     resume_case(held, {"decision": "no"}, "waiting_customer")
     with session_scope() as session:
         bodies = " ".join(n.body for n in session.query(Notification).filter(Notification.case_id == held, Notification.title.like("%lock%") | Notification.title.like("%block%")).all()).lower()
-    assert "no money left your account" in bodies and "printed on your sim pack and your card" in bodies and "code" not in bodies
+    assert "no money left your account" in bodies and "printed on your sim pack" in bodies and "code" not in bodies
+    # The bank's own number is the customer-care line, given in full in the app, push and email.
+    assert "customer care" in bodies
 
 
 # ------------------------------------------------------------------ the analyst's switch
