@@ -48,7 +48,7 @@ POLICY = {
     ("POST", "/api/calibration/propose"): WRITERS, ("POST", "/api/calibration/proposals/{proposal_id}/decide"): APPROVERS,
     ("POST", "/api/calibration/reset"): APPROVERS,
     ("POST", "/api/cases/{case_id}/kill"): WRITERS, ("POST", "/api/demo/nudge"): WRITERS, ("POST", "/api/demo/reset"): WRITERS,
-    ("POST", "/api/demo/trigger"): WRITERS, ("POST", "/api/sim-events"): WRITERS, ("POST", "/api/demo/unregister"): WRITERS, ("POST", "/api/emergency"): WRITERS,
+    ("POST", "/api/demo/trigger"): WRITERS, ("POST", "/api/sim-events"): WRITERS, ("POST", "/api/demo/unregister"): WRITERS, ("POST", "/api/demo/customers/{customer_id}/remove"): APPROVERS, ("POST", "/api/emergency"): WRITERS,
     ("POST", "/api/enrol"): WRITERS, ("POST", "/api/simulate/clear"): WRITERS, ("POST", "/api/simulate/run"): WRITERS,
     ("POST", "/api/transactions/{transaction_id}/override"): WRITERS,
     ("GET", "/api/customer/account"): CUSTOMER, ("POST", "/api/customer/cases/{case_id}/liveness"): CUSTOMER,
@@ -117,7 +117,7 @@ def body_for(op):
 
 
 def url_for(path):
-    for key in ("request_id", "user_id", "case_id", "proposal_id", "report_id", "transaction_id"):
+    for key in ("request_id", "user_id", "case_id", "proposal_id", "report_id", "transaction_id", "customer_id"):
         path = path.replace("{" + key + "}", "nothing-by-this-name")
     return path + ("?customer_id=cus_nimal" if path.endswith("/api/demo/assist") else "")
 
