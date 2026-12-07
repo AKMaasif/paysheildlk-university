@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { Note, PageHeader } from "@/components/ui";
 import { useShell, type LiveEvent } from "@/components/Shell";
 import { api, downloadAuthed } from "@/lib/api";
+import { ActionButton } from "@/components/ActionButton";
 import { colombo, humanizeResult, lkr, statusLabel } from "@/lib/format";
 
 type Detail = {
@@ -86,8 +87,8 @@ export default function CaseDetailPage() {
           ))}
           {data.report && (
             <div className="row-actions">
-              <button className="btn" onClick={() => downloadAuthed(`/api/reports/${data.report!.id}/markdown`, `${item.id}.md`)}>Markdown</button>
-              <button className="btn" onClick={() => downloadAuthed(`/api/reports/${data.report!.id}/pdf`, `${item.id}.pdf`)}>PDF</button>
+              <ActionButton className="btn" busyLabel="Preparing…" onAction={async () => { await downloadAuthed(`/api/reports/${data.report!.id}/markdown`, `${item.id}.md`); return `Report ${item.id}.md downloaded.`; }} failure="The report could not be downloaded.">Markdown</ActionButton>
+              <ActionButton className="btn" busyLabel="Preparing the PDF…" onAction={async () => { await downloadAuthed(`/api/reports/${data.report!.id}/pdf`, `${item.id}.pdf`); return `Report ${item.id}.pdf downloaded.`; }} failure="The report could not be downloaded.">PDF</ActionButton>
             </div>
           )}
           <p className="fine">{data.customer.bank} · {data.customer.account_number} · {data.customer.district}. Account limited: {data.customer.restricted ? "yes" : "no"}. Freeze: {item.sim_freeze_ref || "not requested"}.</p>
