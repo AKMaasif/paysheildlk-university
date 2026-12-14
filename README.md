@@ -5,6 +5,8 @@
 > **A SIM swap is the moment a fraudster takes over a customer's phone number. PayShield.lk holds the money until the real customer answers on their own phone.**<br>
 > *A telecom feed and a bank feed are read together. A fixed rule layer holds, blocks or releases the payment. The customer confirms with a live face scan on their own phone. A language model writes the analyst's note. It never decides.*
 
+**🏆 Selected as a Top 10 Project out of 200+ participants and 75 teams 🚀**
+
 **Pilot desk for SIM-swap fraud on Sri Lankan bank payments · demonstration bank: BankCylone (fictional)**
 
 [![Version](https://img.shields.io/badge/Version-0.1.0_pilot-0F6B6B?style=for-the-badge&labelColor=555555)](#version-information)
